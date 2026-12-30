@@ -390,6 +390,6 @@ function bindTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.oncli
 });}
 bindTabs();
 await load();await bkLoad();await syLoad();await bkAuto(false);try{await aki.storage.local.set('state2',S);}catch(e){}applyLang();renderDay();renderMoney();renderGym();renderRep();renderIv();renderSet();trAll();
-syncNow(false);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow(false);});
+syncNow(false);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow(false);});setInterval(()=>{if(document.visibilityState==='visible')syncNow(false);},8000);window.addEventListener('online',()=>syncNow(false));
 try{aki.ready&&aki.ready();}catch(e){}
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script></body></html>
