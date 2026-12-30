@@ -620,8 +620,15 @@ async function renderChat(){const el=$('#chat');if(!el)return;if(!CH.init){el.in
 setInterval(()=>{if(AU&&CH.init&&document.visibilityState==='visible'&&$('#chat').hidden)chPoll(false);},15000);
 
 const CALL={pc:null,peer:'',cid:'',video:false,stream:null,after:0,q:[],inc:null,t:null,tm:null,busy:false,mic:true,cam:true,state:''};
+const RING={ctx:null,t:null,k:''};
+function ringUnlock(){try{if(!RING.ctx)RING.ctx=new (window.AudioContext||window.webkitAudioContext)();if(RING.ctx.state==='suspended')RING.ctx.resume();}catch(e){}}
+['pointerdown','touchstart','keydown','click'].forEach(ev=>document.addEventListener(ev,ringUnlock,{passive:true}));
+function ringBeep(at,dur){const c=RING.ctx;if(!c)return;[440,480].forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+at;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.25,t+0.03);g.gain.setValueAtTime(0.25,t+dur-0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.start(t);o.stop(t+dur+0.02);});}
+function ringStop(){clearInterval(RING.t);RING.t=null;RING.k='';try{navigator.vibrate&&navigator.vibrate(0);}catch(e){}}
+function ringStart(k){ringStop();RING.k=k;ringUnlock();const play=()=>{if(k==='in'){ringBeep(0,0.4);ringBeep(0.6,0.4);try{navigator.vibrate&&navigator.vibrate([400,200,400]);}catch(e){}}else ringBeep(0,1.0);};play();RING.t=setInterval(play,k==='in'?2500:3500);}
+function ringSync(){const k=CALL.state==='ring'?'in':CALL.state==='dial'?'out':'';if(k===RING.k)return;if(k)ringStart(k);else ringStop();}
 const CFG={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
-function cUI(){let d=document.getElementById('call');if(!CALL.state){if(d)d.remove();return;}if(!d){d=document.createElement('div');d.id='call';document.body.appendChild(d);}
+function cUI(){ringSync();let d=document.getElementById('call');if(!CALL.state){if(d)d.remove();return;}if(!d){d=document.createElement('div');d.id='call';document.body.appendChild(d);}
  const nm=esc(chName(CALL.peer));const st=CALL.state==='ring'?LT('مكالمة واردة من ','Incoming call from ')+nm:CALL.state==='dial'?LT('جاري الاتصال بـ ','Calling ')+nm+'...':CALL.state==='live'?nm:'';
  d.innerHTML=`<video id="cvr" autoplay playsinline ${CALL.video?'':'style="display:none"'}></video><video id="cvl" autoplay playsinline muted ${CALL.video&&CALL.state!=='ring'?'':'style="display:none"'}></video><div style="font-size:20px;font-weight:700">${st}</div><div id="cst" style="color:var(--mut);font-size:13px">${CALL.video?LT('فيديو','Video'):LT('صوت','Voice')}</div><div class="cb">${CALL.state==='ring'?`<button class="grn" id="cac">${LT('رد','Answer')}</button><button class="red" id="crj">${LT('رفض','Decline')}</button>`:`<button id="cmu">${CALL.mic?LT('كتم','Mute'):LT('إلغاء الكتم','Unmute')}</button>${CALL.video?`<button id="ccm">${CALL.cam?LT('إيقاف الكاميرا','Camera off'):LT('تشغيل الكاميرا','Camera on')}</button>`:''}<button class="red" id="chg">${LT('إنهاء','End')}</button>`}</div>`;
  const R=document.getElementById('cvr'),Lc=document.getElementById('cvl');if(CALL.rs&&R)R.srcObject=CALL.rs;if(CALL.stream&&Lc)Lc.srcObject=CALL.stream;
