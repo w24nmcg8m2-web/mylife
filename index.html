@@ -162,13 +162,13 @@ const syPlain=o=>{const c=JSON.parse(JSON.stringify(o));delete c.mod;return JSON
 async function syncNow(manual){
   if(!syOn()||syBusy)return;syBusy=true;
   try{
-    const r=await syRpc('get_state',{p_code:SY.code});let changed=false,note='';
+    let r=await syRpc('get_state',{p_code:SY.code});if(r&&(typeof r!=='object'||!Array.isArray(r.tx)||!Array.isArray(r.gym)||!Array.isArray(r.habits)))r=null;let changed=false,note='';
     if(!r){S.mod=S.mod||Date.now();await syRpc('put_state',{p_code:SY.code,p_data:S});SY.seen=S.mod||0;SY.mine=S.mod||0;note='uploaded';}
     else{
       const rm=r.mod||0,remoteChanged=rm!==SY.seen,localChanged=(S.mod||0)!==SY.mine;
       if(!remoteChanged&&!localChanged){note='same';}
       else if(!remoteChanged&&localChanged){await syRpc('put_state',{p_code:SY.code,p_data:S});SY.seen=S.mod;SY.mine=S.mod;note='uploaded';}
-      else if(remoteChanged&&!localChanged){S=r;S.log=S.log||{};SY.seen=rm;SY.mine=rm;changed=true;note='downloaded';}
+      else if(remoteChanged&&!localChanged){S=r;S.log=S.log||{};S.accounts=S.accounts||[];S.expCats=S.expCats||[];S.incCats=S.incCats||[];SY.seen=rm;SY.mine=rm;changed=true;note='downloaded';}
       else{const {M}=mergeState(S,r);M.mod=Math.max(S.mod||0,rm)+1;S=M;await syRpc('put_state',{p_code:SY.code,p_data:S});SY.seen=S.mod;SY.mine=S.mod;changed=true;note='merged';}
       if(changed){try{await aki.storage.local.set('state2',S);}catch(e){}}
     }
