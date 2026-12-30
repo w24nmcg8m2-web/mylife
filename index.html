@@ -161,8 +161,30 @@ async function sySave(){try{await aki.storage.local.set('sync',SY);}catch(e){}}
 const syOn=()=>!!(SY.url&&SY.key&&SY.code&&SY.code.length>=20);
 async function syRpc(fn,body){const r=await fetch(SY.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SY.key,Authorization:'Bearer '+SY.key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(fn+' '+r.status);const t=await r.text();return t?JSON.parse(t):null;}
 const syPlain=o=>{const c=JSON.parse(JSON.stringify(o));delete c.mod;return JSON.stringify(c);};
+
+let RT={ws:null,topic:'',ref:0,hb:null,sig:'',retry:null};
+async function rtTopic(){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mylife:'+SY.code));return 'realtime:ml-'+Array.from(new Uint8Array(d).slice(0,12),x=>x.toString(16).padStart(2,'0')).join('');}
+function rtSend(o){try{if(RT.ws&&RT.ws.readyState===1){o.ref=String(++RT.ref);RT.ws.send(JSON.stringify(o));}}catch(e){}}
+function rtPing(){if(RT.topic)rtSend({topic:RT.topic,event:'broadcast',payload:{type:'broadcast',event:'ping',payload:{t:Date.now()}}});}
+async function rtEnsure(){
+  if(!syOn()){if(RT.ws){try{RT.ws.close();}catch(e){}RT.ws=null;RT.sig='';}return;}
+  const sig=SY.url+'|'+SY.key+'|'+SY.code;
+  if(RT.ws&&RT.sig===sig&&RT.ws.readyState<=1)return;
+  try{if(RT.ws){RT.ws.onclose=null;RT.ws.close();}}catch(e){}
+  clearInterval(RT.hb);clearTimeout(RT.retry);RT.sig=sig;
+  try{
+    RT.topic=await rtTopic();
+    const u=SY.url.replace(/\/+$/,'').replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SY.key)+'&vsn=1.0.0';
+    const ws=new WebSocket(u);RT.ws=ws;
+    ws.onopen=()=>{rtSend({topic:RT.topic,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},private:false}}});RT.hb=setInterval(()=>rtSend({topic:'phoenix',event:'heartbeat',payload:{}}),25000);syncNow(false);};
+    ws.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==='broadcast'&&m.payload&&m.payload.event==='ping')syncNow(false);}catch(x){}};
+    ws.onclose=()=>{clearInterval(RT.hb);if(RT.ws===ws){RT.sig='';RT.retry=setTimeout(()=>rtEnsure(),3000);}};
+    ws.onerror=()=>{try{ws.close();}catch(x){}};
+  }catch(e){RT.sig='';RT.retry=setTimeout(()=>rtEnsure(),5000);}
+}
+let syAgain=false;
 async function syncNow(manual){
-  if(!syOn()||syBusy)return;syBusy=true;
+  if(!syOn())return;if(syBusy){syAgain=true;return;}syBusy=true;rtEnsure();
   try{
     let r=await syRpc('get_state',{p_code:SY.code});if(r&&(typeof r!=='object'||!Array.isArray(r.tx)||!Array.isArray(r.gym)||!Array.isArray(r.habits)))r=null;let changed=false,note='';
     if(!r){S.mod=S.mod||Date.now();await syRpc('put_state',{p_code:SY.code,p_data:S});SY.seen=S.mod||0;SY.mine=S.mod||0;note='uploaded';}
@@ -174,14 +196,14 @@ async function syncNow(manual){
       else{const {M}=mergeState(S,r);M.mod=Math.max(S.mod||0,rm)+1;S=M;await syRpc('put_state',{p_code:SY.code,p_data:S});SY.seen=S.mod;SY.mine=S.mod;changed=true;note='merged';}
       if(changed){try{await aki.storage.local.set('state2',S);}catch(e){}}
     }
-    SY.last=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});SY.msg=note;await sySave();
+    SY.last=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});SY.msg=note;await sySave();if(note==='uploaded'||note==='merged')rtPing();
     if(changed){applyLang();const ae=document.activeElement;if(!(ae&&/TEXTAREA|INPUT|SELECT/.test(ae.tagName)))redrawAll();else renderSyncStatus();}
     else renderSyncStatus();
     if(manual)toast(S.lang==='en'?'Synced':'اتزامنت');
   }catch(e){SY.msg='error';SY.last=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});renderSyncStatus(String(e&&e.message||e));if(manual)toast(S.lang==='en'?'Sync failed':'فشلت المزامنة');}
-  finally{syBusy=false;}
+  finally{syBusy=false;if(syAgain){syAgain=false;setTimeout(()=>syncNow(false),50);}}
 }
-function syQueue(){if(!syOn())return;clearTimeout(syTimer);syTimer=setTimeout(()=>syncNow(false),3000);}
+function syQueue(){if(!syOn())return;clearTimeout(syTimer);syTimer=setTimeout(()=>syncNow(false),120);}
 function renderSyncStatus(err){const el=document.querySelector('#synstat');if(!el)return;const en=S.lang==='en';const mp={uploaded:en?'Uploaded':'اترفعت',downloaded:en?'Downloaded':'اتنزلت',merged:en?'Merged':'اتدمجت',same:en?'Up to date':'محدثة',error:en?'Error':'خطأ'};el.textContent=(!syOn()?(en?'Not connected':'مش متوصل'):(SY.last?`${mp[SY.msg]||''} · ${SY.last}`:(en?'Connected, not synced yet':'متوصل، لسه ما اتزامنتش')))+(err?' · '+err:'');el.style.color=SY.msg==='error'?'var(--neg)':'';}
 const genCode=()=>{const a=new Uint8Array(26);crypto.getRandomValues(a);return Array.from(a,x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');};
 let BK=[];
@@ -388,6 +410,6 @@ function bindTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.oncli
 });}
 bindTabs();
 await load();await bkLoad();await syLoad();try{const m=location.hash.match(/sync=([^&]+)/);if(m){const c=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));if(c.u&&c.k&&c.c&&c.c.length>=20){SY.url=c.u;SY.key=c.k;SY.code=c.c;SY.seen=0;SY.mine=0;await sySave();}history.replaceState(null,'',location.pathname);}}catch(e){}await bkAuto(false);try{await aki.storage.local.set('state2',S);}catch(e){}applyLang();renderDay();renderMoney();renderGym();renderRep();renderIv();renderSet();trAll();
-syncNow(false);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow(false);});setInterval(()=>{if(document.visibilityState==='visible')syncNow(false);},8000);window.addEventListener('online',()=>syncNow(false));
+syncNow(false);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow(false);});setInterval(()=>{if(document.visibilityState==='visible')syncNow(false);},5000);window.addEventListener('online',()=>syncNow(false));
 try{aki.ready&&aki.ready();}catch(e){}
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script></body></html>
