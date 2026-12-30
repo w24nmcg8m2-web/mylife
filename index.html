@@ -389,7 +389,7 @@ function bindTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.oncli
   for(const k in R){$('#'+k).hidden=k!==b.dataset.tab;} R[b.dataset.tab]();
 });}
 bindTabs();
-await load();await bkLoad();await syLoad();await bkAuto(false);try{await aki.storage.local.set('state2',S);}catch(e){}applyLang();renderDay();renderMoney();renderGym();renderRep();renderIv();renderSet();trAll();
+await load();await bkLoad();await syLoad();try{const m=location.hash.match(/sync=([^&]+)/);if(m){const c=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));if(c.u&&c.k&&c.c&&c.c.length>=20){SY.url=c.u;SY.key=c.k;SY.code=c.c;SY.seen=0;SY.mine=0;await sySave();}history.replaceState(null,'',location.pathname);}}catch(e){}await bkAuto(false);try{await aki.storage.local.set('state2',S);}catch(e){}applyLang();renderDay();renderMoney();renderGym();renderRep();renderIv();renderSet();trAll();
 syncNow(false);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow(false);});setInterval(()=>{if(document.visibilityState==='visible')syncNow(false);},8000);window.addEventListener('online',()=>syncNow(false));
 try{aki.ready&&aki.ready();}catch(e){}
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script></body></html>
