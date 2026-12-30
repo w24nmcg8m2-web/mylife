@@ -136,6 +136,29 @@ main{padding-top:max(28px,env(safe-area-inset-top));padding-bottom:calc(60px + e
 @media(max-width:340px){.tabs{overflow-x:auto}.tabs button{flex:0 0 auto;padding:8px 8px}}
 @media(min-width:900px){main{max-width:880px;padding-top:40px;padding-inline:32px}h1{font-size:38px}.sub{font-size:15px}body{font-size:16px}.tabs{padding:6px;gap:6px;margin-bottom:24px}.tabs button{font-size:14px;padding:12px 6px}.card,.hab{padding:16px 20px}.chm{height:58vh}#toast{max-width:520px}}
 @media(min-width:1400px){main{max-width:1040px}}
+
+::selection{background:rgba(212,175,106,.35)}
+*{scrollbar-width:thin;scrollbar-color:#2b2f39 transparent}
+@keyframes fup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main>section:not([hidden]){animation:fup .32s cubic-bezier(.2,.7,.2,1)}
+.card,.hab,.stat,.hero{box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.045);transition:transform .2s,border-color .2s,box-shadow .2s}
+@media(hover:hover){.card:hover,.hab:hover,.stat:hover{border-color:#3a3f4b;transform:translateY(-1px)}}
+button{-webkit-tap-highlight-color:transparent;transition:transform .12s,filter .2s,background .2s,color .2s}
+button:active{transform:scale(.97)}button.p:hover,form>button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h3{margin-top:28px}
+.tabs{background:rgba(20,22,27,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tabs button.on svg{filter:drop-shadow(0 1px 0 rgba(255,255,255,.25))}
+.avb{box-shadow:0 4px 16px rgba(212,175,106,.28);transition:transform .2s}.avb:hover{transform:scale(1.06)}
+.chb{box-shadow:0 2px 8px rgba(0,0,0,.25)}.chm{background:linear-gradient(180deg,#12141a,#0f1115)}
+@media(max-width:700px){
+ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .tabs{position:fixed;z-index:50;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;max-width:560px;margin-inline:auto;border-radius:20px;padding:5px;background:rgba(18,20,25,.9)}
+ .tabs button{padding:9px 2px;border-radius:15px}
+ #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+ .chm{height:calc(100dvh - 400px);min-height:220px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body class="locked"><main>
 <button type="button" id="avb" class="avb" aria-label="الملف الشخصي"></button><h1>حياتي</h1><div class="sub">عاداتك · فلوسك · تمارينك</div>
