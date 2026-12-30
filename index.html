@@ -128,6 +128,8 @@ async function load(){
     try{const o=await aki.storage.local.get('state'); const old=typeof o==='string'?JSON.parse(o):o;
       if(old){ (old.expenses||[]).forEach(e=>v.tx.push({d:e.date,acc:'Cash',type:'Expense',cat:e.cat||'Other',note:e.note,amt:e.amt})); }}catch(e){}
   }
+  if(!v||typeof v!=='object'||Array.isArray(v))v={};
+  v.habits=Array.isArray(v.habits)?v.habits:seed.habits.slice();v.tx=Array.isArray(v.tx)?v.tx:[];v.accounts=Array.isArray(v.accounts)?v.accounts:seed.accounts;v.expCats=Array.isArray(v.expCats)?v.expCats:seed.expCats;v.incCats=Array.isArray(v.incCats)?v.incCats:seed.incCats;v.gym=Array.isArray(v.gym)?v.gym:[];v.log=v.log||{};v.budget=v.budget||seed.budget;
   if(S_gymfix(v)){}
   S=v;
 }
