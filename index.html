@@ -345,6 +345,18 @@ html[dir=rtl] .wback svg{transform:scaleX(-1)}
 #call:not(.vlive) .cb{gap:64px;padding-bottom:10px}
 #call:not(.vlive) .cb button{width:72px;height:72px}
 #call .ctop{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7}
+
+#call .cb button.grn{animation:none;background:linear-gradient(180deg,#34c76f,#22a85a);box-shadow:0 0 0 7px rgba(52,199,111,.16),0 10px 26px rgba(34,168,90,.4)}
+#call .cb button.red{background:linear-gradient(180deg,#f05a48,#d93a28);box-shadow:0 0 0 7px rgba(240,90,72,.14),0 10px 26px rgba(217,58,40,.38)}
+#call .cb button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.1);transition:transform .15s,background .2s,box-shadow .2s}
+#call .cb button.red,#call .cb button.grn{border:0}
+#call .cb button svg{width:28px;height:28px}
+#call .cb button.off{background:#f4f4f6;color:#16171b;border-color:transparent}
+#call .cbw{gap:12px;font-size:12.5px;font-weight:500;letter-spacing:.2px;color:rgba(255,255,255,.72)}
+#call:not(.vlive) .cb{gap:30px;padding:16px 26px 14px;border-radius:44px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);align-items:flex-start}
+#call:not(.vlive) .cb button{width:62px;height:62px}
+#call .cb:has(.grn){gap:70px!important;background:none!important;border:0!important;backdrop-filter:none!important;padding:0 0 10px!important}
+#call .cb:has(.grn) button{width:76px!important;height:76px!important}
 </style></head>
 <body class="locked"><main>
 <button type="button" id="avb" class="avb" aria-label="الملف الشخصي"></button><h1>حياتي</h1><div class="sub">عاداتك · فلوسك · تمارينك</div>
