@@ -420,7 +420,7 @@ function auWipe(keepAuth){try{Object.keys(localStorage).filter(k=>k.startsWith('
 async function auSignOut(){try{await Promise.race([syncNow(false),new Promise(r=>setTimeout(r,2500))]);}catch(e){}try{if(AU)await fetch(SB_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+AU.at}});}catch(e){}auWipe(false);location.replace(location.pathname);}
 async function authRecheck(){try{const a=await auAccess();if(!a.allowed){auWipe(true);location.reload();}}catch(e){if(e.status===401||e.status===403){auWipe(false);location.reload();}}}
 const gEl=id=>document.getElementById(id);
-const gMsg=(t,bad)=>{const m=gEl('gmsg');if(m){m.textContent=t||'';m.style.color=bad?'var(--neg)':'var(--mut)';}};
+const gMsg=(t,bad)=>{const m=gEl('gmsg');if(m){m.textContent=(t&&typeof S!=='undefined'&&S&&S.lang==='en')?trs(t):(t||'');m.style.color=bad?'var(--neg)':'var(--mut)';}};
 function gateShow(mode,email){document.body.classList.add('locked');gEl('gate').hidden=false;gEl('glogin').hidden=mode==='denied'||mode==='lock';gEl('glock').hidden=mode!=='lock';if(mode==='lock')gEl('glem').textContent=email||'';gEl('gdenied').hidden=mode!=='denied';if(mode==='denied')gEl('gdem').textContent=email||'';}
 function gateHide(){document.body.classList.remove('locked');gEl('gate').hidden=true;}
 function gateBind(){
@@ -518,6 +518,42 @@ Object.assign(EN,{"تفعيل إشعارات الرنّة والرسايل":"Ena
 Object.assign(EN,{"مكالمة صوت":"Voice call","مكالمة فيديو":"Video call"});
 Object.assign(EN,{"الكل":"Everyone","ابدأ المحادثة":"Start the conversation","اسمك في الشات":"Your chat name","اكتب رسالة...":"Type a message...","إرسال":"Send","الشات":"Chat","الشات بين الإيميلات المضافة في لوحة الأدمن بس.":"Chat is only between emails added in the admin panel.","جاري التحميل...":"Loading..."});
 Object.assign(EN,{"من الميزانية": "of budget", "دخل": "Income", "مصروف": "Expenses", "صافي": "Net", "تحليل سريع": "Quick analysis", "متوسط الصرف اليومي": "Avg daily spend", "أعلى فئة": "Top category", "أغلى يوم": "Costliest day", "الصرف التراكمي في الشهر": "Cumulative spending this month", "الميزانية": "Budget", "مفيش مصاريف في الشهر ده": "No expenses this month", "مفيش بيانات لسه": "No data yet", "إنجاز العادات": "Habit completion", "أيام متسجلة": "Days logged", "عادات اتعملت": "Habits done", "ثابت": "Flat", "تمارين": "Workouts", "يوم تمرين في الشهر": "Workout days this month", "جلسة": "Sessions", "المزاج يوم بيوم": "Daily mood", "ساعات النوم": "Sleep hours", "7 ساعات": "7 h goal", "متوسط المزاج": "Avg mood", "الاسم": "Name", "الإيميل": "Email", "أشهر متتالية": "Consecutive months", "عضو من": "Member since", "الحالة": "Status", "نشط": "Active", "غير نشط": "Inactive", "جلسة جيم": "Gym sessions", "يوم متسجل": "Days logged", "شهر نشط": "Active months", "النشاط السنوي": "Annual activity", "تعديل الملف": "Edit profile", "تغيير الصورة": "Change photo", "حذف الصورة": "Remove photo", "اكتب اسمك": "Enter your name", "الملف الشخصي": "Profile", "يناير": "Jan", "فبراير": "Feb", "مارس": "Mar", "أبريل": "Apr", "مايو": "May", "يونيو": "Jun", "يوليو": "Jul", "أغسطس": "Aug", "سبتمبر": "Sep", "أكتوبر": "Oct", "نوفمبر": "Nov", "ديسمبر": "Dec"});
+Object.assign(EN,{
+'اكتب إيميل صحيح':'Enter a valid email','بيتبعت الكود...':'Sending code...','حاولت كتير. استنى شوية وجرّب تاني.':'Too many tries. Wait a bit and try again.',
+'ما قدرناش نبعت الكود. اتأكد إن الإيميل مسموح له بالدخول.':'Could not send the code. Make sure the email is allowed to sign in.',
+'اتبعت كود على ':'A code was sent to ','. اكتبه تحت.':'. Enter it below.','مفيش اتصال. جرّب تاني.':'No connection. Try again.','اكتب الكود (أرقام)':'Enter the code (digits)',
+'بيتحقق...':'Verifying...','الكود غلط أو انتهت صلاحيته.':'The code is wrong or expired.','اكتب الإيميل وكلمة السر':'Enter email and password','حاولت كتير. استنى شوية.':'Too many tries. Wait a bit.',
+'الإيميل أو كلمة السر غلط. لو لسه معملتش كلمة سر، ادخل بـ Google أو بالكود وحطها من الإعدادات.':'Wrong email or password. If you have not set a password yet, sign in with Google or the code and set it from Settings.',
+'كلمة السر لازم 8 حروف على الأقل':'Password must be at least 8 characters','بيتعمل الحساب...':'Creating account...',
+'الإيميل ده مش مسموح له بالدخول. اطلب من صاحب الموقع يضيفه.':'This email is not allowed to sign in. Ask the site owner to add it.',
+'كلمة السر ضعيفة، اختار أقوى':'Weak password, choose a stronger one','ما اتعملش الحساب. جرّب تاني.':'Account was not created. Try again.',
+'الحساب ده موجود بالفعل. اكتب كلمة السر واضغط ':'This account already exists. Enter the password and press ','. لو نسيتها ادخل بـ Google وغيّرها من الإعدادات.':'. If you forgot it, sign in with Google and change it from Settings.',
+'اتبعتلك إيميل تأكيد على ':'A confirmation email was sent to ','. اضغط اللينك اللي فيه وهتدخل. لو عندك حساب بالفعل ادخل بكلمة السر.':'. Click the link in it to sign in. If you already have an account, sign in with your password.',
+'اكتب كلمة السر':'Enter the password','كلمة السر غلط.':'Wrong password.','فشل الدخول. جرّب تاني.':'Sign-in failed. Try again.','فشل الدخول':'Sign-in failed','انتهت الجلسة. ادخل تاني.':'Session expired. Sign in again.',
+'مفيش اتصال بالسيرفر. بحاول تاني...':'No connection to the server. Retrying...','مفيش اتصال':'No connection','لسه ما دخلش':'Not signed in yet',
+'تعديت الميزانية بـ ':'Over budget by ','ما اتحفظتش، جرّب تاني':'Not saved, try again','بيتحفظ...':'Saving...','اتحفظت. التطبيق هيطلبها كل ما تفتحه.':'Saved. The app will ask for it every time you open it.',
+'لازم 8 حروف على الأقل':'At least 8 characters','اتقفل الطلب.':'Password request turned off.','تمام. هيطلب كلمة السر في المرة الجاية. تأكد إنك حطيت كلمة سر.':'Done. It will ask for the password next time. Make sure you set a password.',
+'كلمة سر جديدة':'New password','الكود':'Code','كلمة السر':'Password','اكتب السؤال':'Write the question','مثلاً: Dive Deep':'e.g. Dive Deep',
+'تعطيل':'Disable','تفعيل':'Enable','شيل الأدمن':'Remove admin','خليه أدمن':'Make admin','لازم يفضل أدمن واحد شغال على الأقل.':'At least one active admin must remain.',
+'إيميل غير صحيح.':'Invalid email.','ما نفعش. جرّب تاني.':'Failed. Try again.','اتضاف.':'Added.','تحذف ':'Delete ',' ويتقفل دخوله؟':' and block their access?','اتحذف.':'Deleted.','اتعطّل.':'Disabled.','اتفعّل.':'Enabled.','اتعدّل.':'Updated.',
+'لوحة الأدمن':'Admin panel','عربي أو English':'Arabic or English','المبدأ أو الموضوع':'Principle or topic','السؤال':'Question',
+'احكيلي عن موقف حسيت فيه إنك مسؤول عن حاجة مش من مسؤولياتك، وعملت إيه؟':'Tell me about a time you felt responsible for something outside your responsibilities. What did you do?',
+'احكيلي عن مرة كنت بتشتغل فيها علشان تحسّن تجربة العميل.':'Tell me about a time you worked to improve the customer experience.',
+'احكيلي عن موقف اضطرّيت تاخد فيه قرار بسرعة.':'Tell me about a time you had to make a quick decision.',
+'احكيلي عن موقف كان عليك ضغط شغل كبير، وازاي قدرت تخلص المطلوب في الوقت.':'Tell me about a time you were under heavy work pressure and how you delivered on time.',
+'احكيلي عن مرة فكرت في طريقة جديدة تسرّع بيها الشغل أو تقلل الأخطاء.':'Tell me about a time you found a new way to speed up work or reduce errors.',
+'ايه آخر حاجة جديدة تعلمتها في شغلك؟ ليه؟':'What is the latest new thing you learned at work? Why?',
+'احكيلي عن مرة شفت شغل مش بالجودة المطلوبة. عملت إيه؟':'Tell me about a time you saw work below the required quality. What did you do?',
+'ازاي بتكسب ثقة زمايلك أو الـ Managers؟':'How do you earn the trust of your colleagues or managers?',
+'احكيلي عن مرة فكرت فيها بشكل أكبر من المطلوب منك وإيه كانت النتيجة؟':'Tell me about a time you thought bigger than required and what the result was.',
+'احكيلي عن مشكلة غامضة نزلت فيها للتفاصيل ووصلت للسبب الجذري.':'Tell me about an unclear problem where you dug into the details and found the root cause.',
+'احكيلي عن مرة اختلفت فيها مع مديرك أو فريقك، وإزاي تصرفت بعد القرار؟':'Tell me about a time you disagreed with your manager or team, and how you acted after the decision.',
+'احكيلي عن مرة حققت فيها نتيجة أحسن بموارد أقل.':'Tell me about a time you got a better result with fewer resources.',
+'احكيلي عن مرة ساعدت فيها زميل يتطور أو يتحسن أداؤه.':'Tell me about a time you helped a colleague grow or improve.',
+'احكيلي عن قرار اتخذته بمعلومات ناقصة، وطلع صح أو غلط؟ وإيه اللي اتعلمته؟':'Tell me about a decision you made with incomplete information. Was it right or wrong? What did you learn?',
+'احكيلي عن مرة رفضت فيها حل سريع عشان مصلحة العميل على المدى الطويل.':'Tell me about a time you rejected a quick fix for the customer\u2019s long-term benefit.',
+'احكيلي عن مرة فشلت فيها في هدف، وإيه اللي عملته بعدها؟':'Tell me about a time you missed a goal and what you did next.'
+});
 const ENRE=Object.keys(EN).sort((a,b)=>b.length-a.length).map(k=>[new RegExp('(?<![\\u0600-\\u06FF])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\u0600-\\u06FF])','g'),EN[k]]);
 const HASAR=/[\u0600-\u06FF]/;
 const trs=t=>{for(const [r,e] of ENRE) t=t.replace(r,e);return t;};
