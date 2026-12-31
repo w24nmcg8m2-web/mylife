@@ -918,8 +918,8 @@ function cPC(){const pc=new RTCPeerConnection(Object.assign({iceCandidatePoolSiz
  CALL.stream.getTracks().forEach(t=>pc.addTrack(t,CALL.stream));return pc;}
 async function cStart(video){if(CALL.state||!CH.cur)return;presTick();CALL.offl=!isOn(CH.cur);CALL.peer=CH.cur;CALL.cid=String(Date.now())+Math.random().toString(36).slice(2,6);CALL.video=video;CALL.mic=CALL.cam=true;CALL.q=[];
  try{CALL.stream=await cMedia(video);}catch(e){CALL.peer='';alert(String(e.message||LT('مفيش إذن للميكروفون/الكاميرا','Microphone/camera permission denied')));return;}
- CALL.state='dial';cUI();try{const pc=cPC();const o=await pc.createOffer();o.sdp=cTune(o.sdp);await pc.setLocalDescription(o);await sbRpc('call_send',{p_to:CALL.peer,p_kind:'offer',p_payload:JSON.stringify({cid:CALL.cid,video,sdp:pc.localDescription})});}catch(e){alert(String(e.message||e));cEnd(false);return;}
- pushTo(CALL.peer,'call',video);CALL.tm=setTimeout(()=>{if(CALL.state==='dial')cEnd(true);},45000);cPollFast();}
+ CALL.state='dial';cUI();pushTo(CALL.peer,'call',video);try{const pc=cPC();const o=await pc.createOffer();o.sdp=cTune(o.sdp);await pc.setLocalDescription(o);await sbRpc('call_send',{p_to:CALL.peer,p_kind:'offer',p_payload:JSON.stringify({cid:CALL.cid,video,sdp:pc.localDescription})});}catch(e){alert(String(e.message||e));cEnd(false);return;}
+ CALL.tm=setTimeout(()=>{if(CALL.state==='dial')cEnd(true);},45000);cPollFast();}
 async function cAnswer(){const o=CALL.inc;if(!o)return;CALL.peer=o.from;CALL.cid=o.cid;CALL.video=o.video;CALL.mic=CALL.cam=true;
  try{CALL.stream=await cMedia(o.video);}catch(e){alert(String(e.message||''));cEnd(true);return;}
  try{const pc=cPC();await pc.setRemoteDescription(o.sdp);for(const c of CALL.q){try{await pc.addIceCandidate(c);}catch(e){}}CALL.q=[];const a=await pc.createAnswer();a.sdp=cTune(a.sdp);await pc.setLocalDescription(a);await cSend('answer',{sdp:pc.localDescription});CALL.inc=null;CALL.state='dial';cUI();}catch(e){alert(String(e.message||e));cEnd(true);}}
