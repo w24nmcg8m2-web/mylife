@@ -286,6 +286,21 @@ html[dir=rtl] .wback svg{transform:scaleX(-1)}
 .wmq input{flex:1;border-radius:20px;height:36px;padding:0 14px;background:var(--card);border:1px solid transparent;min-width:0;color:var(--tx);font:inherit}
 .wchd .wi,.wchd .wav{cursor:pointer}
 .cinp span.wav{color:#1a1608;font-size:inherit}.cinm .wav{color:#1a1608}
+
+/* v54 composer extras */
+@media(min-width:760px){main:has(#chat:not([hidden])){max-width:880px}}
+.wcomp{gap:4px}.wcomp .wib{width:36px;height:36px}
+.wcomp input{padding:0 12px}
+.wpop{position:absolute;bottom:68px;inset-inline:8px;width:auto;max-width:360px;z-index:6;background:var(--bg2);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:8px}
+.wpop[hidden]{display:none}
+.wemo{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:2px;max-height:220px;overflow-y:auto}
+.wemo button{border:0;background:none;font-size:24px;line-height:1;padding:6px 0;border-radius:8px;cursor:pointer}
+.wemo button:hover{background:rgba(255,255,255,.08)}
+.wplus{display:flex;flex-direction:column;min-width:220px}
+.wplus button{display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--tx);font:inherit;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:start}
+.wplus button:hover{background:rgba(255,255,255,.07)}
+.wplus svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wcomp .wib svg{width:24px}
 </style></head>
 <body class="locked"><main>
 <button type="button" id="avb" class="avb" aria-label="الملف الشخصي"></button><h1>حياتي</h1><div class="sub">عاداتك · فلوسك · تمارينك</div>
@@ -751,7 +766,7 @@ try{CH.seen=JSON.parse(localStorage.getItem('mylife_chseen')||'{}');}catch(e){}
 const chKey=()=>CH.cur||'_all';
 const chName=e=>{const p=CH.people.find(x=>x.email===e);return (p&&p.name)||String(e||'').split('@')[0];};
 const chTime=t=>{try{return new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}catch(e){return '';}};
-const WI={ph:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',vd:'<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/>',bk:'<path d="M15 5l-7 7 7 7"/>',mr:'<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>',sr:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',gp:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 1.5 4.5 4"/>',pl:'<path d="M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0"/>',us:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',xx:'<path d="M6 6l12 12M18 6L6 18"/>',sh:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-4M8.3 13l7.4 4"/>'};
+const WI={ph:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',vd:'<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/>',bk:'<path d="M15 5l-7 7 7 7"/>',mr:'<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>',sr:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',gp:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 1.5 4.5 4"/>',pl:'<path d="M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0"/>',us:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',pp:'<path d="M12 5v14M5 12h14"/>',em:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".6"/><circle cx="15" cy="10" r=".6"/>',lc:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',lk:'<path d="M10 14a4 4 0 0 0 5.5 0l3-3a4 4 0 0 0-5.5-5.5l-1 1M14 10a4 4 0 0 0-5.5 0l-3 3a4 4 0 0 0 5.5 5.5l1-1"/>',cl:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',xx:'<path d="M6 6l12 12M18 6L6 18"/>',sh:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-4M8.3 13l7.4 4"/>'};
 const wsv=(k,c)=>`<svg viewBox="0 0 24 24"${c?` class="${c}"`:''}>${WI[k]}</svg>`;
 const chHue=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return [['#f3dfa6','#c9a45c'],['#a8e0c4','#4fa77f'],['#a9c7f2','#5b86c9'],['#f2b5a8','#c9695b'],['#d3b8f0','#8d62c7'],['#f2d49a','#d49a3c']][h%6];};
 function avPush(url){try{if(!url){sbRpc('avatar_set',{p_img:''}).catch(()=>{});return;}const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);const d=c.toDataURL('image/jpeg',.72);sbRpc('avatar_set',{p_img:d}).then(()=>{CH.av[CH.me]=d;}).catch(()=>{});};im.src=url;}catch(e){}}
@@ -799,7 +814,7 @@ async function renderChat(){const el=$('#chat');if(!el)return;if(!CH.init){el.in
  <div class="wsr">${wsv('sr')}<input id="chsq" placeholder="${LT('ابحث أو ابدأ محادثة','Search or start a chat')}" value="${esc(CH.q||'')}"></div>
  <div class="wch" id="chf"><button data-f="all">${LT('الكل','All')}</button><button data-f="unread">${LT('غير مقروء','Unread')}</button><button data-f="online">${LT('متصل','Online')}</button></div>
  <div class="wrows" id="chl"></div></aside>
- <section class="wc"><div class="wchd" id="chhd"></div><div class="wmq" id="chmq" hidden><input id="chmqi" placeholder="${LT('بحث في المحادثة','Search in chat')}"><button class="wib" id="chmqx">${wsv('xx')}</button></div><div class="cinf" id="cinf" hidden></div><div class="chm" id="chm"></div><div class="wcomp"><input id="chi" maxlength="2000" placeholder="${LT('اكتب رسالة...','Type a message...')}"><button class="wsend" id="chsb" title="${LT('إرسال','Send')}"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l11 2-11 2z"/></svg></button></div><div id="chr" style="color:var(--neg);font-size:12px;padding:0 14px 8px">${CH.err?esc(CH.err):''}</div>
+ <section class="wc"><div class="wchd" id="chhd"></div><div class="wmq" id="chmq" hidden><input id="chmqi" placeholder="${LT('بحث في المحادثة','Search in chat')}"><button class="wib" id="chmqx">${wsv('xx')}</button></div><div class="cinf" id="cinf" hidden></div><div class="chm" id="chm"></div><div class="wpop" id="chemo" hidden><div class="wemo" id="chemg"></div></div><div class="wpop" id="chpp" hidden><div class="wplus"><button id="pp1">${wsv('lc')}${LT('ابعت موقعي','Send my location')}</button><button id="pp2">${wsv('lk')}${LT('ابعت لينك التطبيق','Send app link')}</button><button id="pp3">${wsv('cl')}${LT('ابعت التاريخ والوقت','Send date and time')}</button></div></div><div class="wcomp"><button class="wib" id="chpl" title="+">${wsv('pp')}</button><button class="wib" id="chem" title="${LT('إيموجي','Emoji')}">${wsv('em')}</button><input id="chi" maxlength="2000" placeholder="${LT('اكتب رسالة...','Type a message...')}"><button class="wsend" id="chsb" title="${LT('إرسال','Send')}"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l11 2-11 2z"/></svg></button></div><div id="chr" style="color:var(--neg);font-size:12px;padding:0 14px 8px">${CH.err?esc(CH.err):''}</div>
  <div class="wempty"><h4>${LT('حياتي شات','My Life Chat')}</h4><p>${LT('ابعت رسايل واتصل بالناس المضافة في التطبيق','Message and call the people added in the app')}</p><div class="wacts"><button class="wact" id="wa1"><i>${wsv('gp')}</i>${LT('شات الكل','Group chat')}</button><button class="wact" id="wa2"><i>${wsv('us')}</i>${LT('اسمك','Your name')}</button><button class="wact" id="wa3"><i>${wsv('pl')}</i>${LT('الإشعارات','Notifications')}</button><button class="wact" id="wa4"><i>${wsv('sh')}</i>${LT('ادعو صديق','Invite')}</button></div></div></section></div>`;
  chBar();chBubbles();pushBtn();
  $('#chmqi').oninput=e=>{CH.mq=e.target.value;chBubbles();};$('#chmqx').onclick=()=>{CH.mq='';$('#chmqi').value='';$('#chmq').hidden=true;chBubbles();};
@@ -810,6 +825,20 @@ async function renderChat(){const el=$('#chat');if(!el)return;if(!CH.init){el.in
  document.querySelectorAll('#chf button').forEach(b=>b.onclick=()=>{CH.flt=b.dataset.f;chBar();});
  $('#chnb').onclick=async()=>{try{await sbRpc('chat_set_name',{p_name:$('#chn').value.trim()});CH.myname=$('#chn').value.trim();await chLoad();chBar();chBubbles();}catch(e){$('#chr').textContent=String(e.message||e);}};
  const send=async()=>{const i=$('#chi');const t=i.value.trim();if(!t)return;i.value='';try{await sbRpc('chat_send',{p_to:CH.cur||null,p_body:t});(CH.cur?[CH.cur]:CH.people.map(x=>x.email).filter(x=>x!==CH.me)).forEach(x=>pushTo(x,'msg',false,t));await chPoll(true);}catch(e){i.value=t;$('#chr').textContent=String(e.message||e);}};
+
+ const EMO='😀 😃 😄 😁 😆 😅 😂 🤣 🙂 😉 😊 😇 🥰 😍 🤩 😘 😋 😛 😜 🤪 🤗 🤔 😐 😏 😒 🙄 😔 😪 😴 😷 🤒 🥵 🥶 😎 🤓 😕 😟 🙁 😮 😲 😳 🥺 😢 😭 😱 😖 😞 😤 😡 🤬 💀 🤡 👍 👎 👌 ✌️ 🤞 🤝 👏 🙌 🙏 💪 👋 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 💕 💯 🔥 ✨ ⭐ 🎉 🎂 🎁 ☕ 🍕 🍔 🌹 🌙 ☀️ ✅ ❌ ⚠️ 📞 📍 🕌 🤲'.split(' ');
+ $('#chemg').innerHTML=EMO.map(e=>`<button type="button">${e}</button>`).join('');
+ const hp=()=>{$('#chemo').hidden=true;$('#chpp').hidden=true;};
+ const ins=t=>{const i=$('#chi');const a=i.selectionStart==null?i.value.length:i.selectionStart,b=i.selectionEnd==null?a:i.selectionEnd;i.value=i.value.slice(0,a)+t+i.value.slice(b);const p=a+t.length;i.focus();try{i.setSelectionRange(p,p);}catch(e){}};
+ $('#chemg').onclick=e=>{const b=e.target.closest('button');if(b)ins(b.textContent);};
+ $('#chem').onclick=e=>{e.stopPropagation();const o=$('#chemo').hidden;hp();$('#chemo').hidden=!o;};
+ $('#chpl').onclick=e=>{e.stopPropagation();const o=$('#chpp').hidden;hp();$('#chpp').hidden=!o;};
+ $('#chemo').onclick=e=>e.stopPropagation();$('#chpp').onclick=e=>e.stopPropagation();
+ if(!window.__hpb){window.__hpb=1;document.addEventListener('click',()=>{const a=document.getElementById('chemo'),b=document.getElementById('chpp');if(a)a.hidden=true;if(b)b.hidden=true;});}
+ const sendT=async t=>{hp();$('#chi').value=t;$('#chsb').click();};
+ $('#pp1').onclick=()=>{hp();if(!navigator.geolocation){toast(LT('الموقع مش متاح','Location unavailable'));return;}navigator.geolocation.getCurrentPosition(p=>sendT('📍 https://maps.google.com/?q='+p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5)),()=>toast(LT('مفيش إذن للموقع','Location permission denied')),{timeout:10000});};
+ $('#pp2').onclick=()=>sendT(location.origin+location.pathname);
+ $('#pp3').onclick=()=>sendT(new Date().toLocaleString([], {dateStyle:'full',timeStyle:'short'}));
  $('#chsb').onclick=send;$('#chi').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();send();}};trAll(el);}
 setInterval(()=>{if(AU&&CH.init&&document.visibilityState==='visible'&&$('#chat').hidden)chPoll(false);},15000);
 
