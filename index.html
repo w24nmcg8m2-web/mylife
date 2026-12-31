@@ -471,7 +471,7 @@ const HASAR=/[\u0600-\u06FF]/;
 const trs=t=>{for(const [r,e] of ENRE) t=t.replace(r,e);return t;};
 let busy=false;
 function trAll(root=document.body){if(!S||S.lang!=='en')return;busy=true;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(HASAR.test(n.nodeValue)&&!(n.parentElement&&n.parentElement.closest('.u')))n.nodeValue=trs(n.nodeValue);});root.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{for(const a of ['placeholder','aria-label'])if(e.hasAttribute(a)&&HASAR.test(e.getAttribute(a)))e.setAttribute(a,trs(e.getAttribute(a)));});busy=false;}
-new MutationObserver(()=>{if(!busy)trAll();}).observe(document.body,{childList:true,subtree:true});
+{let q=new Set(),tm=0;new MutationObserver(ms=>{if(busy)return;ms.forEach(m=>m.addedNodes.forEach(x=>{const e=x.nodeType===1?x:x.parentElement;if(e)q.add(e);}));if(!q.size||tm)return;tm=setTimeout(()=>{tm=0;const a=[...q];q=new Set();a.forEach(e=>{if(e.isConnected&&!a.some(f=>f!==e&&f.contains(e)))trAll(e);});},120);}).observe(document.body,{childList:true,subtree:true});}
 function applyLang(){const en=S.lang==='en';document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';document.title=en?'My Life':'حياتي';}
 const DOT={'🔴':'#e07a7a','🟢':'#6fcf97','🔵':'#7aa7e0','🟡':'#e8c76a','⚫':'#9aa0ad'};
 const gtype=t=>{const m=Object.keys(DOT).find(e=>t.includes(e));const name=t.replace(/[^\p{L}\p{N}&\s]/gu,'').trim();return{c:DOT[m]||'#d4af6a',n:ar(name)||'تمرين'};};
