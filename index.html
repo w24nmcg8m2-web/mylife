@@ -793,7 +793,7 @@ function cUI(){ringSync();if(CALL.state==='ring'||CALL.state==='live'||!CALL.sta
  d.className=vlive?'vlive':'';
  d.innerHTML=`<video id="cvr" autoplay playsinline ${CALL.video?'':'style="display:none"'}></video><video id="cvl" autoplay playsinline muted ${CALL.video&&CALL.state!=='ring'?'':'style="display:none"'}></video>
  <div class="ctop">${CALL.video?LT('حياتي • فيديو','My Life • Video'):LT('حياتي • صوت','My Life • Voice')}</div>
- <div class="cmid">${vlive?'':`<div class="cav ${CALL.state==='live'?'':'pulse'}">${ini}</div>`}<div class="cnm">${nm}</div><div id="cst">${cLbl()}</div></div>
+ <div class="cmid">${vlive?'':`<div class="cav ${CALL.state==='live'?'':'pulse'}">${(CH.av&&CH.av[CALL.peer])?`<img src="${CH.av[CALL.peer]}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:ini}</div>`}<div class="cnm">${nm}</div><div id="cst">${cLbl()}</div></div>
  <div class="cb">${CALL.state==='ring'?bt('crj','red',CI.end,LT('رفض','Decline'))+bt('cac','grn',CALL.video?CI.cam:CI.ph,LT('رد','Answer')):bt('cmu',CALL.mic?'':'off',CALL.mic?CI.mic:CI.micoff,CALL.mic?LT('كتم','Mute'):LT('إلغاء الكتم','Unmute'))+(CALL.video?bt('ccm',CALL.cam?'':'off',CALL.cam?CI.cam:CI.camoff,CALL.cam?LT('إيقاف الكاميرا','Camera off'):LT('تشغيل الكاميرا','Camera on')):'')+bt('chg','red',CI.end,LT('إنهاء','End'))}</div>`;
  const R=document.getElementById('cvr'),Lc=document.getElementById('cvl');if(CALL.rs&&R){R.srcObject=CALL.rs;R.play&&R.play().catch(()=>{});}if(CALL.stream&&Lc)Lc.srcObject=CALL.stream;
  const b=id=>document.getElementById(id);
