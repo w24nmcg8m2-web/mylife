@@ -695,7 +695,7 @@ function profStats(){
   const dd=Object.entries(S.log||{}).filter(([k,l])=>l&&(l.mood||l.sleep||l.weight||Object.values(l.h||{}).some(Boolean))).length;
   return{act,since:dates[0]||today(),streak,cur:act.has(cm),days:dd,gym:(S.gym||[]).length,months:act.size};
 }
-function avHtml(sz){const p=S.profile||{},nm=(p.name||(AU&&AU.email||'').split('@')[0]||'?').trim();return p.photo?`<img src="${p.photo}" alt="" style="width:${sz}px;height:${sz}px;border-radius:50%;object-fit:cover;display:block"/>`:`<span style="width:${sz}px;height:${sz}px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;font-weight:700;font-size:${Math.round(sz*.42)}px">${esc(nm.charAt(0).toUpperCase())}</span>`;}
+function avHtml(sz){const p=S.profile||{},nm=(p.name||(AU&&AU.email||'').split('@')[0]||'?').trim();return p.photo?`<img src="${p.photo}" alt="" style="width:${sz}px;height:${sz}px;border-radius:50%;object-fit:cover;display:block"/>`:`<span style="width:${sz}px;height:${sz}px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#23262e;color:#6b6f7a"><svg viewBox="0 0 24 24" width="${Math.round(sz*.6)}" height="${Math.round(sz*.6)}" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 3.8-7.5 8.5-7.5s8.5 2.9 8.5 7.5z"/></svg></span>`;}
 function renderAv(){const b=$('#avb');if(b)b.innerHTML=avHtml(38);}
 function fmtD(d){return new Date(d+'T12:00').toLocaleDateString(S&&S.lang==='en'?'en-US':'ar-EG-u-nu-latn',{day:'2-digit',month:'short',year:'numeric'});}
 
