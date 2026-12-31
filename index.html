@@ -871,7 +871,7 @@ function ringNote(f,at,dur,vol){const c=RING.ctx;if(!c)return;const t=c.currentT
 function ringStop(){clearInterval(RING.t);RING.t=null;RING.k='';try{Object.values(RING.el).forEach(a=>{a.pause();a.currentTime=0;});}catch(e){}try{navigator.vibrate&&navigator.vibrate(0);}catch(e){}}
 function ringStart(k){ringStop();RING.k=k;ringUnlock();ringEls();const a=RING.el[k==='in'?'in':'out'];a.volume=1;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{const f=()=>{if(RING.k===k){ringUnlock();ringNote(784,0,0.4,0.2);ringNote(988,0.2,0.4,0.2);}};f();});if(k==='in'){const v=()=>{try{navigator.vibrate&&navigator.vibrate([500,250,500,250,500]);}catch(e){}};v();RING.t=setInterval(v,4400);}}
 function ringSync(){const k=CALL.state==='ring'?'in':CALL.state==='dial'?'out':'';if(k===RING.k)return;if(k)ringStart(k);else ringStop();}
-const CFG={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
+const CFG={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['stun:openrelay.metered.ca:80','turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
 const PRES={};
 const isOn=e=>PRES[e]!=null&&PRES[e]<=25;
 setInterval(async()=>{if(AU&&!CH.init&&!CH.ld){CH.ld=1;try{await chLoad();}catch(e){}CH.ld=0;if(CH.init)presTick();}},2500);
