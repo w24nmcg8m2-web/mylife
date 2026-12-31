@@ -325,6 +325,12 @@ html[dir=rtl] .wback svg{transform:scaleX(-1)}
 #call.vlive .cb{position:relative;z-index:3;gap:14px;margin:0 auto max(26px,env(safe-area-inset-bottom));padding:12px 18px;border-radius:40px;background:rgba(20,22,28,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);align-items:center}
 #call.vlive .cbw{gap:0}#call.vlive .cbw span{display:none}
 #call.vlive .cb button{width:56px;height:56px}#call.vlive .cb button svg{width:26px;height:26px}
+
+#call.vlive.sw #cvl{position:absolute;inset:0;width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none;z-index:0;object-fit:cover}
+#call.vlive.sw #cvr{position:absolute;inset:auto;top:max(14px,env(safe-area-inset-top));inset-inline-end:14px;width:112px;height:150px;border:1px solid rgba(255,255,255,.35);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.5);z-index:3;object-fit:cover}
+@media(min-width:760px){#call.vlive.sw #cvr{width:200px;height:132px}}
+#call.vlive:not(.sw) #cvl{z-index:3}
+#call .cb #csp.off{opacity:.55}
 </style></head>
 <body class="locked"><main>
 <button type="button" id="avb" class="avb" aria-label="الملف الشخصي"></button><h1>حياتي</h1><div class="sub">عاداتك · فلوسك · تمارينك</div>
@@ -909,18 +915,21 @@ const CI={ph:`<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l
 function cNotifClose(){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.getNotifications({tag:'call'}).then(l=>l.forEach(n=>n.close())));}catch(e){}}
 const vq4=()=>{try{return localStorage.getItem('mylife_vq')==='4k';}catch(e){return false;}};
 function cAud(){let a=document.getElementById('cau');if(!CALL.state||!CALL.rs||CALL.video){if(a)a.remove();return;}if(!a){a=document.createElement('audio');a.id='cau';a.autoplay=true;a.setAttribute('playsinline','');a.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0.01';document.body.appendChild(a);}if(a.srcObject!==CALL.rs)a.srcObject=CALL.rs;a.muted=false;a.volume=1;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{const f=()=>{a.play().catch(()=>{});const v=document.getElementById('cvr');v&&v.play&&v.play().catch(()=>{});};document.addEventListener('click',f,{once:true});document.addEventListener('touchend',f,{once:true});});}
-function cUI(){ringSync();if(CALL.state==='ring'||CALL.state==='live'||!CALL.state)cNotifClose();let d=document.getElementById('call');if(!CALL.state){if(d)d.remove();CALL.t0=0;return;}if(!d){d=document.createElement('div');d.id='call';document.body.appendChild(d);}
+function cSpk(){try{const v=CALL.spk===false?0.25:1;['cvr','cau'].forEach(i=>{const e=document.getElementById(i);if(e)e.volume=v;});}catch(e){}}
+function cDrag(){const sm=document.getElementById(CALL.sw?'cvr':'cvl');if(!sm||!document.getElementById('call').classList.contains('vlive'))return;if(CALL.pos){sm.style.left=CALL.pos.x+'px';sm.style.top=CALL.pos.y+'px';sm.style.right='auto';sm.style.insetInlineEnd='auto';}sm.style.touchAction='none';sm.style.cursor='grab';let sx,sy,ox,oy,mv=0,dn=0;sm.onpointerdown=e=>{dn=1;mv=0;sx=e.clientX;sy=e.clientY;const r=sm.getBoundingClientRect();ox=r.left;oy=r.top;try{sm.setPointerCapture(e.pointerId);}catch(x){}};sm.onpointermove=e=>{if(!dn)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)mv=1;if(!mv)return;const w=sm.offsetWidth,h=sm.offsetHeight;const x=Math.max(4,Math.min(innerWidth-w-4,ox+dx)),y=Math.max(4,Math.min(innerHeight-h-4,oy+dy));CALL.pos={x,y};sm.style.left=x+'px';sm.style.top=y+'px';sm.style.right='auto';sm.style.insetInlineEnd='auto';};sm.onpointerup=()=>{if(!dn)return;dn=0;if(!mv){CALL.sw=!CALL.sw;CALL.pos=null;cUI();}};}
+function cUI(){ringSync();if(CALL.state==='ring'||CALL.state==='live'||!CALL.state)cNotifClose();let d=document.getElementById('call');if(!CALL.state){if(d)d.remove();CALL.t0=0;CALL.sw=false;CALL.pos=null;CALL.spk=true;return;}if(!d){d=document.createElement('div');d.id='call';document.body.appendChild(d);}
  if(CALL.state==='live'&&!CALL.t0)CALL.t0=Date.now();CALL.errmsg=0;
  const nm=esc(chName(CALL.peer));const ini=esc(String(chName(CALL.peer)||'?').trim().charAt(0).toUpperCase()||'?');const vlive=CALL.video&&CALL.state==='live';
  const bt=(id,cls,ic,lb)=>`<div class="cbw"><button id="${id}" class="${cls}" aria-label="${lb}">${ic}</button><span>${lb}</span></div>`;
- d.className=vlive?'vlive':'';
+ d.className=(vlive?'vlive':'')+(vlive&&CALL.sw?' sw':'');
  d.innerHTML=`<video id="cvr" autoplay playsinline ${CALL.video?'':'style="display:none"'}></video><video id="cvl" autoplay playsinline muted ${CALL.video&&CALL.state!=='ring'?'':'style="display:none"'}></video>
  <div class="ctop">${CALL.video?LT('حياتي • فيديو','My Life • Video'):LT('حياتي • صوت','My Life • Voice')}</div>
  <div class="cmid">${vlive?'':`<div class="cav ${CALL.state==='live'?'':'pulse'}">${(CH.av&&CH.av[CALL.peer])?`<img src="${CH.av[CALL.peer]}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:ini}</div>`}<div class="cnm">${nm}</div><div id="cst">${cLbl()}</div></div>
- <div class="cb">${CALL.state==='ring'?bt('crj','red',CI.end,LT('رفض','Decline'))+bt('cac','grn',CALL.video?CI.cam:CI.ph,LT('رد','Answer')):bt('cmu',CALL.mic?'':'off',CALL.mic?CI.mic:CI.micoff,CALL.mic?LT('كتم','Mute'):LT('إلغاء الكتم','Unmute'))+(CALL.video?bt('ccm',CALL.cam?'':'off',CALL.cam?CI.cam:CI.camoff,CALL.cam?LT('إيقاف الكاميرا','Camera off'):LT('تشغيل الكاميرا','Camera on')):'')+bt('chg','red',CI.end,LT('إنهاء','End'))}</div>`;
- const R=document.getElementById('cvr'),Lc=document.getElementById('cvl');if(CALL.rs&&R){R.srcObject=CALL.rs;R.play&&R.play().catch(()=>{});}cAud();if(CALL.stream&&Lc)Lc.srcObject=CALL.stream;
+ <div class="cb">${CALL.state==='ring'?bt('crj','red',CI.end,LT('رفض','Decline'))+bt('cac','grn',CALL.video?CI.cam:CI.ph,LT('رد','Answer')):bt('cmu',CALL.mic?'':'off',CALL.mic?CI.mic:CI.micoff,CALL.mic?LT('كتم','Mute'):LT('إلغاء الكتم','Unmute'))+(CALL.video?bt('ccm',CALL.cam?'':'off',CALL.cam?CI.cam:CI.camoff,CALL.cam?LT('إيقاف الكاميرا','Camera off'):LT('تشغيل الكاميرا','Camera on')):'')+bt('csp',CALL.spk===false?'off':'','<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',CALL.spk===false?LT('السماعة','Speaker'):LT('سماعة','Speaker'))+bt('chg','red',CI.end,LT('إنهاء','End'))}</div>`;
+ const R=document.getElementById('cvr'),Lc=document.getElementById('cvl');if(CALL.rs&&R){R.srcObject=CALL.rs;R.play&&R.play().catch(()=>{});}cAud();if(CALL.stream&&Lc)Lc.srcObject=CALL.stream;cSpk();cDrag();
  const b=id=>document.getElementById(id);
  if(b('cac'))b('cac').onclick=cAnswer;if(b('crj'))b('crj').onclick=()=>cEnd(true);if(b('chg'))b('chg').onclick=()=>cEnd(true);
+ if(b('csp'))b('csp').onclick=()=>{CALL.spk=CALL.spk===false;cUI();};
  if(b('cmu'))b('cmu').onclick=()=>{CALL.mic=!CALL.mic;CALL.stream&&CALL.stream.getAudioTracks().forEach(t=>t.enabled=CALL.mic);cUI();};
  if(b('ccm'))b('ccm').onclick=()=>{CALL.cam=!CALL.cam;CALL.stream&&CALL.stream.getVideoTracks().forEach(t=>t.enabled=CALL.cam);cUI();};trAll(d);}
 const cSend=(kind,obj)=>sbRpc('call_send',{p_to:CALL.peer,p_kind:kind,p_payload:JSON.stringify(Object.assign({cid:CALL.cid},obj||{}))}).catch(()=>{});
