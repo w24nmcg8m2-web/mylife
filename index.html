@@ -430,6 +430,7 @@ let syAgain=false;
 async function syncNow(manual){
   if(!syOn())return;if(syBusy){syAgain=true;return;}syBusy=true;rtEnsure();
   try{
+    if(!manual&&SY.seen!=null&&(S.mod||0)===SY.mine){try{const q=await sbRest('/rest/v1/user_state?select=m:data->mod&user_id=eq.'+AU.uid);if(q&&q.length&&(Number(q[0].m)||0)===(SY.seen||0)){SY.last=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});SY.msg='same';renderSyncStatus();return;}}catch(e){}}
     let r=await syRpc('get_state',{p_code:SY.code});if(r&&(typeof r!=='object'||!Array.isArray(r.tx)||!Array.isArray(r.gym)||!Array.isArray(r.habits)))r=null;let changed=false,note='';
     if(!r){S.mod=S.mod||Date.now();await syRpc('put_state',{p_code:SY.code,p_data:S});SY.seen=S.mod||0;SY.mine=S.mod||0;note='uploaded';}
     else{
@@ -941,6 +942,6 @@ function bindTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.oncli
 });}
 bindTabs();
 await requireAuth();await load();await bkLoad();await syLoad();await bkAuto(false);try{await aki.storage.local.set('state2',S);}catch(e){}applyLang();renderDay();renderMoney();renderGym();renderRep();renderIv();renderSet();renderChat();renderAv();$('#avb').onclick=openProf;trAll();
-setInterval(()=>{if(document.visibilityState==='visible')authRecheck();},60000);syncNow(false);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow(false);});setInterval(()=>{if(document.visibilityState==='visible')syncNow(false);},5000);window.addEventListener('online',()=>syncNow(false));
+setInterval(()=>{if(document.visibilityState==='visible')authRecheck();},60000);syncNow(false);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow(false);});setInterval(()=>{if(document.visibilityState==='visible'&&!(RT.ws&&RT.ws.readyState===1))syncNow(false);},5000);setInterval(()=>{if(document.visibilityState==='visible')syncNow(false);},30000);window.addEventListener('online',()=>syncNow(false));
 try{aki.ready&&aki.ready();}catch(e){}
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script></body></html>
