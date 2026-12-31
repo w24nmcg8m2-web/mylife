@@ -909,7 +909,7 @@ let PRT=0;
 function seenTxt(e){if(isOn(e))return LT('متصل الآن','Online now');const a=PRES[e];if(a==null||!isFinite(a))return LT('مش فاتح التطبيق دلوقتي','Not in the app right now');const sec=a+(Date.now()-PRT)/1000;const d=new Date(Date.now()-sec*1000);const hm=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});const t0=new Date();t0.setHours(0,0,0,0);const y0=new Date(t0.getTime()-864e5);if(d>=t0)return LT('آخر ظهور اليوم ','Last seen today at ')+hm;if(d>=y0)return LT('آخر ظهور امبارح ','Last seen yesterday at ')+hm;return LT('آخر ظهور ','Last seen ')+d.toLocaleDateString([], {day:'numeric',month:'short'})+' '+hm;}
 setInterval(async()=>{if(AU&&!CH.init&&!CH.ld){CH.ld=1;try{await chLoad();}catch(e){}CH.ld=0;if(CH.init)presTick();}},2500);
 async function presTick(){if(!AU||!CH.init||document.visibilityState!=='visible')return;try{await sbRpc('presence_ping');const r=await sbRpc('presence_get');(r||[]).forEach(x=>{PRES[x.email]=Number(x.age);});PRT=Date.now();if(!$('#chat').hidden)chBar();}catch(e){}}
-setInterval(presTick,10000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')presTick();});
+setInterval(presTick,10000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){presTick();try{cPollFast();}catch(e){}}});window.addEventListener('focus',()=>{try{cPollFast();}catch(e){}});
 function cLbl(){return CALL.state==='ring'?(CALL.video?LT('مكالمة فيديو واردة','Incoming video call'):LT('مكالمة صوتية واردة','Incoming voice call')):CALL.state==='dial'?(CALL.offl?LT('مش فاتح التطبيق، بعتنله إشعار...','Not in the app, notification sent...'):LT('جاري الاتصال...','Calling...')):CALL.state==='live'?((CALL.dbg?CALL.dbg+' · ':'')+cTime()):'';}
 function cTime(){const t=Math.max(0,Math.floor((Date.now()-(CALL.t0||Date.now()))/1000));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
 setInterval(()=>{const e=document.getElementById('cst');if(e&&CALL.state==='live'&&!CALL.errmsg)e.textContent=cTime();},1000);
@@ -947,21 +947,21 @@ function cPC(){CALL.tp=Date.now();CALL.tans=0;const pc=new RTCPeerConnection(Obj
 async function cStart(video){if(CALL.state||!CH.cur)return;presTick();CALL.offl=!isOn(CH.cur);CALL.peer=CH.cur;CALL.cid=String(Date.now())+Math.random().toString(36).slice(2,6);CALL.video=video;CALL.mic=CALL.cam=true;CALL.q=[];
  try{CALL.stream=await cMedia(video);}catch(e){CALL.peer='';alert(String(e.message||LT('مفيش إذن للميكروفون/الكاميرا','Microphone/camera permission denied')));return;}
  CALL.state='dial';cUI();pushTo(CALL.peer,'call',video);try{const pc=cPC();const o=await pc.createOffer();o.sdp=cTune(o.sdp);await pc.setLocalDescription(o);await sbRpc('call_send',{p_to:CALL.peer,p_kind:'offer',p_payload:JSON.stringify({cid:CALL.cid,video,sdp:pc.localDescription})});}catch(e){alert(String(e.message||e));cEnd(false);return;}
- CALL.tm=setTimeout(()=>{if(CALL.state==='dial')cEnd(true);},45000);cPollFast();}
+ CALL.tm=setTimeout(()=>{if(CALL.state==='dial')cEnd(true);},CALL.offl?100000:45000);cPollFast();}
 async function cAnswer(){const o=CALL.inc;if(!o)return;CALL.peer=o.from;CALL.cid=o.cid;CALL.video=o.video;CALL.mic=CALL.cam=true;
  try{CALL.stream=await cMedia(o.video);}catch(e){alert(String(e.message||''));cEnd(true);return;}
  try{const pc=cPC();await pc.setRemoteDescription(o.sdp);for(const c of CALL.q){try{await pc.addIceCandidate(c);}catch(e){}}CALL.q=[];const a=await pc.createAnswer();a.sdp=cTune(a.sdp);await pc.setLocalDescription(a);await cSend('answer',{sdp:pc.localDescription});CALL.inc=null;CALL.state='dial';cUI();}catch(e){alert(String(e.message||e));cEnd(true);}}
 function cEnd(notify){clearTimeout(CALL.tm);if(notify&&CALL.peer)cSend(CALL.state==='ring'?'bye':'bye');try{CALL.pc&&CALL.pc.close();}catch(e){}try{CALL.stream&&CALL.stream.getTracks().forEach(t=>t.stop());}catch(e){}CALL.pc=null;CALL.stream=null;CALL.rs=null;CALL.inc=null;CALL.state='';CALL.q=[];CALL.icq=[];clearTimeout(CALL.ict);CALL.ict=0;CALL.peer='';cUI();}
 async function cHandle(m){let p={};try{p=JSON.parse(m.payload);}catch(e){return;}
  if(m.kind==='offer'){if(CALL.state){CALL.peer=CALL.peer||m.from_email;const keep=CALL.peer;const kc=CALL.cid;CALL.peer=m.from_email;CALL.cid=p.cid;await cSend('busy');CALL.peer=keep;CALL.cid=kc;return;}
-  CALL.inc={from:m.from_email,cid:p.cid,video:!!p.video,sdp:p.sdp};CALL.peer=m.from_email;CALL.cid=p.cid;CALL.video=!!p.video;CALL.state='ring';CALL.q=[];cUI();try{navigator.vibrate&&navigator.vibrate([300,200,300]);}catch(e){}CALL.tm=setTimeout(()=>{if(CALL.state==='ring')cEnd(false);},45000);return;}
+  CALL.inc={from:m.from_email,cid:p.cid,video:!!p.video,sdp:p.sdp};CALL.peer=m.from_email;CALL.cid=p.cid;CALL.video=!!p.video;CALL.state='ring';CALL.q=[];cUI();try{navigator.vibrate&&navigator.vibrate([300,200,300]);}catch(e){}CALL.tm=setTimeout(()=>{if(CALL.state==='ring')cEnd(false);},90000);return;}
  if(m.from_email!==CALL.peer||p.cid!==CALL.cid)return;
  if(m.kind==='answer'&&CALL.pc){CALL.tans=Date.now();try{await CALL.pc.setRemoteDescription(p.sdp);for(const c of CALL.q){try{await CALL.pc.addIceCandidate(c);}catch(e){}}CALL.q=[];}catch(e){}}
  else if(m.kind==='ices'){for(const c of (p.cs||[])){if(CALL.pc&&CALL.pc.remoteDescription){try{await CALL.pc.addIceCandidate(c);}catch(e){}}else CALL.q.push(c);}}
  else if(m.kind==='ice'){if(CALL.pc&&CALL.pc.remoteDescription){try{await CALL.pc.addIceCandidate(p.c);}catch(e){}}else CALL.q.push(p.c);}
  else if(m.kind==='bye'||m.kind==='busy'){if(m.kind==='busy')alert(LT('الطرف التاني في مكالمة','The other person is busy'));cEnd(false);}}
 async function cPoll(){if(CALL.busy||!AU||!CH.init)return;CALL.busy=true;try{const r=await sbRpc('call_fetch',{p_after:CALL.after});for(const m of (r||[])){CALL.after=Math.max(CALL.after,m.id);await cHandle(m);}}catch(e){}CALL.busy=false;}
-function cPollFast(){CALL.fast=Date.now()+60000;cPoll();}
+function cPollFast(){CALL.fast=Date.now()+120000;cPoll();}
 let cTk=0;setInterval(()=>{if(document.visibilityState!=='visible')return;cTk++;if(CALL.state||CALL.fast>Date.now()||cTk%2===0)cPoll();},500);
 
 const VAPID='BCvOK-EEalpA-d3IzvguqYROBQRXRUTbuh7FhmbqoLO1Q0wZiNnfng5Pz8Hy2Lp81oU_jPqjif3Vq8JBpIbKorE';
