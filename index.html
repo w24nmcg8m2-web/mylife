@@ -333,6 +333,18 @@ html[dir=rtl] .wback svg{transform:scaleX(-1)}
 #call .cb #csp.off{opacity:.55}
 #call.vlive{touch-action:none}
 #call.vlive #cvr,#call.vlive #cvl{transform-origin:center}
+
+#call:not(.vlive) #cvr{opacity:0;pointer-events:none;width:2px;height:2px;inset:auto;bottom:0;left:0}
+#call:not(.vlive) video::-webkit-media-controls,#call video::-webkit-media-controls-start-playback-button,#call video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+#call:not(.vlive) .cmid{margin-top:-6vh}
+#call:not(.vlive) .cav{width:150px;height:150px;margin-bottom:46px;box-shadow:0 14px 50px rgba(201,164,92,.3),0 0 0 6px rgba(255,255,255,.05)}
+#call:not(.vlive) .cav.pulse::before,#call:not(.vlive) .cav.pulse::after{border-width:1.5px;border-color:rgba(214,181,106,.4)}
+@keyframes cpl{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+#call:not(.vlive) .cnm{font-size:30px;font-weight:700;letter-spacing:.2px}
+#call:not(.vlive) #cst{font-size:15px;letter-spacing:.3px;opacity:.85}
+#call:not(.vlive) .cb{gap:64px;padding-bottom:10px}
+#call:not(.vlive) .cb button{width:72px;height:72px}
+#call .ctop{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7}
 </style></head>
 <body class="locked"><main>
 <button type="button" id="avb" class="avb" aria-label="الملف الشخصي"></button><h1>حياتي</h1><div class="sub">عاداتك · فلوسك · تمارينك</div>
