@@ -912,11 +912,11 @@ async function cMedia(video){if(!navigator.mediaDevices||!navigator.mediaDevices
  try{return await navigator.mediaDevices.getUserMedia({audio:au,video:{facingMode:'user',width:{ideal:3840},height:{ideal:2160},frameRate:{ideal:30}}});}catch(e){return navigator.mediaDevices.getUserMedia({audio:au,video:{facingMode:'user',width:{ideal:1920},height:{ideal:1080}}});}}
 const cTune=sd=>String(sd||'').replace(/a=fmtp:(\d+) ([^\r\n]*useinbandfec=1[^\r\n]*)/g,(m,pt,rest)=>rest.indexOf('maxaveragebitrate')>=0?m:'a=fmtp:'+pt+' '+rest+';maxaveragebitrate=128000;stereo=1;sprop-stereo=1;usedtx=0');
 const cMax=pc=>{try{pc.getSenders().forEach(async sn=>{if(!sn.track)return;const pr=sn.getParameters();if(!pr.encodings||!pr.encodings.length)pr.encodings=[{}];if(sn.track.kind==='video'){pr.encodings[0].maxBitrate=25000000;pr.encodings[0].maxFramerate=30;pr.degradationPreference='maintain-resolution';try{sn.track.contentHint='detail';}catch(e){}}else{pr.encodings[0].maxBitrate=128000;}try{await sn.setParameters(pr);}catch(e){}});}catch(e){}};
-function cPC(){const pc=new RTCPeerConnection(CFG);CALL.pc=pc;CALL.rs=new MediaStream();pc.ontrack=e=>{e.streams[0]?e.streams[0].getTracks().forEach(t=>CALL.rs.addTrack(t)):CALL.rs.addTrack(e.track);const R=document.getElementById('cvr');if(R){R.srcObject=CALL.rs;R.play&&R.play().catch(()=>{});}cAud();};
+function cPC(){const pc=new RTCPeerConnection(Object.assign({iceCandidatePoolSize:4},CFG));CALL.pc=pc;CALL.rs=new MediaStream();pc.ontrack=e=>{e.streams[0]?e.streams[0].getTracks().forEach(t=>CALL.rs.addTrack(t)):CALL.rs.addTrack(e.track);const R=document.getElementById('cvr');if(R){R.srcObject=CALL.rs;R.play&&R.play().catch(()=>{});}cAud();};
  pc.onicecandidate=e=>{if(e.candidate)cSend('ice',{c:e.candidate});};
  pc.onconnectionstatechange=()=>{const st=pc.connectionState;if(st==='connected'){CALL.state='live';cMax(pc);clearTimeout(CALL.tm);cUI();}else if(st==='failed'){CALL.errmsg=1;const e=document.getElementById('cst');if(e)e.textContent=LT('فشل الاتصال (ممكن الشبكة مش بتسمح)','Connection failed (network may block it)');setTimeout(()=>cEnd(false),2500);}else if(st==='disconnected'){setTimeout(()=>{if(CALL.pc===pc&&pc.connectionState!=='connected')cEnd(false);},6000);}};
  CALL.stream.getTracks().forEach(t=>pc.addTrack(t,CALL.stream));return pc;}
-async function cStart(video){if(CALL.state||!CH.cur)return;await presTick();CALL.offl=!isOn(CH.cur);CALL.peer=CH.cur;CALL.cid=String(Date.now())+Math.random().toString(36).slice(2,6);CALL.video=video;CALL.mic=CALL.cam=true;CALL.q=[];
+async function cStart(video){if(CALL.state||!CH.cur)return;presTick();CALL.offl=!isOn(CH.cur);CALL.peer=CH.cur;CALL.cid=String(Date.now())+Math.random().toString(36).slice(2,6);CALL.video=video;CALL.mic=CALL.cam=true;CALL.q=[];
  try{CALL.stream=await cMedia(video);}catch(e){CALL.peer='';alert(String(e.message||LT('مفيش إذن للميكروفون/الكاميرا','Microphone/camera permission denied')));return;}
  CALL.state='dial';cUI();try{const pc=cPC();const o=await pc.createOffer();o.sdp=cTune(o.sdp);await pc.setLocalDescription(o);await sbRpc('call_send',{p_to:CALL.peer,p_kind:'offer',p_payload:JSON.stringify({cid:CALL.cid,video,sdp:pc.localDescription})});}catch(e){alert(String(e.message||e));cEnd(false);return;}
  pushTo(CALL.peer,'call',video);CALL.tm=setTimeout(()=>{if(CALL.state==='dial')cEnd(true);},45000);cPollFast();}
@@ -932,8 +932,8 @@ async function cHandle(m){let p={};try{p=JSON.parse(m.payload);}catch(e){return;
  else if(m.kind==='ice'){if(CALL.pc&&CALL.pc.remoteDescription){try{await CALL.pc.addIceCandidate(p.c);}catch(e){}}else CALL.q.push(p.c);}
  else if(m.kind==='bye'||m.kind==='busy'){if(m.kind==='busy')alert(LT('الطرف التاني في مكالمة','The other person is busy'));cEnd(false);}}
 async function cPoll(){if(CALL.busy||!AU||!CH.init)return;CALL.busy=true;try{const r=await sbRpc('call_fetch',{p_after:CALL.after});for(const m of (r||[])){CALL.after=Math.max(CALL.after,m.id);await cHandle(m);}}catch(e){}CALL.busy=false;}
-function cPollFast(){}
-setInterval(()=>{if(document.visibilityState==='visible')cPoll();},2000);
+function cPollFast(){CALL.fast=Date.now()+60000;cPoll();}
+let cTk=0;setInterval(()=>{if(document.visibilityState!=='visible')return;cTk++;if(CALL.state||CALL.fast>Date.now()||cTk%4===0)cPoll();},500);
 
 const VAPID='BCvOK-EEalpA-d3IzvguqYROBQRXRUTbuh7FhmbqoLO1Q0wZiNnfng5Pz8Hy2Lp81oU_jPqjif3Vq8JBpIbKorE';
 const pushOK=()=>('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
