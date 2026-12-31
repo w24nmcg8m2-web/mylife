@@ -310,6 +310,21 @@ html[dir=rtl] .wback svg{transform:scaleX(-1)}
 #imv{position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px}
 #imv img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 #imv button{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+
+#call.vlive{justify-content:flex-end;padding:0}
+#call.vlive::before{content:"";position:absolute;inset:0 0 auto 0;height:140px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);z-index:1;pointer-events:none}
+#call.vlive::after{content:"";position:absolute;inset:auto 0 0 0;height:200px;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent);z-index:1;pointer-events:none}
+#call.vlive .ctop{position:absolute;top:max(14px,env(safe-area-inset-top));left:0;right:0;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.75;z-index:2}
+#call.vlive .cmid{position:absolute;top:max(38px,calc(env(safe-area-inset-top) + 24px));inset-inline-start:18px;align-items:flex-start;gap:2px;text-align:start;z-index:2}
+#call.vlive .cnm{font-size:19px;font-weight:700}
+#call.vlive #cst{font-size:13px;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums;min-height:0}
+#call.vlive #cvr{object-fit:contain;background:#050608}
+@media(max-width:700px){#call.vlive #cvr{object-fit:cover}}
+#call.vlive #cvl{top:max(14px,env(safe-area-inset-top));inset-inline-end:14px;width:112px;height:150px;max-height:none;border:1px solid rgba(255,255,255,.35);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.5);transform:scaleX(-1)}
+@media(min-width:760px){#call.vlive #cvl{width:200px;height:132px}}
+#call.vlive .cb{position:relative;z-index:3;gap:14px;margin:0 auto max(26px,env(safe-area-inset-bottom));padding:12px 18px;border-radius:40px;background:rgba(20,22,28,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);align-items:center}
+#call.vlive .cbw{gap:0}#call.vlive .cbw span{display:none}
+#call.vlive .cb button{width:56px;height:56px}#call.vlive .cb button svg{width:26px;height:26px}
 </style></head>
 <body class="locked"><main>
 <button type="button" id="avb" class="avb" aria-label="الملف الشخصي"></button><h1>حياتي</h1><div class="sub">عاداتك · فلوسك · تمارينك</div>
