@@ -933,7 +933,7 @@ async function cHandle(m){let p={};try{p=JSON.parse(m.payload);}catch(e){return;
  else if(m.kind==='bye'||m.kind==='busy'){if(m.kind==='busy')alert(LT('الطرف التاني في مكالمة','The other person is busy'));cEnd(false);}}
 async function cPoll(){if(CALL.busy||!AU||!CH.init)return;CALL.busy=true;try{const r=await sbRpc('call_fetch',{p_after:CALL.after});for(const m of (r||[])){CALL.after=Math.max(CALL.after,m.id);await cHandle(m);}}catch(e){}CALL.busy=false;}
 function cPollFast(){CALL.fast=Date.now()+60000;cPoll();}
-let cTk=0;setInterval(()=>{if(document.visibilityState!=='visible')return;cTk++;if(CALL.state||CALL.fast>Date.now()||cTk%4===0)cPoll();},500);
+let cTk=0;setInterval(()=>{if(document.visibilityState!=='visible')return;cTk++;if(CALL.state||CALL.fast>Date.now()||cTk%2===0)cPoll();},500);
 
 const VAPID='BCvOK-EEalpA-d3IzvguqYROBQRXRUTbuh7FhmbqoLO1Q0wZiNnfng5Pz8Hy2Lp81oU_jPqjif3Vq8JBpIbKorE';
 const pushOK=()=>('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
