@@ -441,6 +441,17 @@ main>h1,main>.sub{display:none!important}
 .glang button:hover{color:#fbe9b7;background:rgba(212,175,106,.12)}
 .glang button.on{background:linear-gradient(135deg,#f6dda0,#d4af6a 55%,#a9822f);color:#1a1405;font-weight:700;box-shadow:0 2px 12px rgba(212,175,106,.4),inset 0 1px 0 rgba(255,255,255,.35)}
 @media(max-width:420px){.glang button{padding:8px 11px;font-size:12px}.glang:before{margin:0 4px 0 8px}}
+
+.wc{background:radial-gradient(circle at 20% 15%,#d4af371a,transparent 45%),radial-gradient(circle at 85% 80%,#d4af3712,transparent 50%),#0d0f14;position:relative}
+.wc::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:radial-gradient(#d4af37 1.2px,transparent 1.4px),radial-gradient(#d4af37 1px,transparent 1.2px);background-size:34px 34px,34px 34px;background-position:0 0,17px 17px}
+.wc>*{position:relative}
+.wchd{margin:10px 12px 0;border:1px solid var(--line);border-radius:28px;padding:8px 14px 8px 8px;background:#161922f2;box-shadow:0 4px 18px #0006;z-index:2}
+.wc .chm{padding:14px 18px 8px}
+.wc .chb{border:0;border-radius:18px;border-end-start-radius:6px;padding:8px 13px;max-width:min(72%,560px);box-shadow:0 1px 3px #0005;background:#1c202b}
+.wc .chb.me{border-radius:18px;border-end-end-radius:6px;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.wc .wday{background:#161922cc;border:0;border-radius:16px;padding:4px 14px;backdrop-filter:blur(6px)}
+.wcomp{margin:0 12px 12px;border:1px solid var(--line);border-radius:30px;padding:6px 8px;background:#161922f2;box-shadow:0 4px 18px #0006;z-index:2}
+.wcomp input{background:transparent;height:42px}
 </style></head>
 <body class="locked"><main>
 <button type="button" id="avb" class="avb" aria-label="الملف الشخصي"></button><h1>حياتي</h1><div class="sub">عاداتك · فلوسك · تمارينك</div>
