@@ -1134,7 +1134,7 @@ async function aiVoiceOld(){if(VOI.on){vrStop();aiVui();return;}
  const src=VR.ac.createMediaStreamSource(VR.st);VR.pr=VR.ac.createScriptProcessor(2048,1,1);
  VR.pr.onaudioprocess=e=>{if(!VOI.on||VR.busy)return;const inp=e.inputBuffer.getChannelData(0);let mx=0;for(let i=0;i<inp.length;i+=4){const a=Math.abs(inp[i]);if(a>mx)mx=a;}const now=Date.now(),d=vrDown(inp,VR.ac.sampleRate);
   if(mx>0.05){if(!VR.sp){VR.sp=true;VR.t0=now;VR.ch=VR.pre.slice();VR.pre=[];}VR.last=now;}
-  if(VR.sp){VR.ch.push(d);if(now-VR.last>550||now-VR.t0>20000){const ch=VR.ch;VR.ch=[];VR.sp=false;if(now-VR.t0>600)vrSend(ch);}}else{VR.pre.push(d);if(VR.pre.length>4)VR.pre.shift();}};
+  if(VR.sp){VR.ch.push(d);if(now-VR.last>380||now-VR.t0>20000){const ch=VR.ch;VR.ch=[];VR.sp=false;if(now-VR.t0>600)vrSend(ch);}}else{VR.pre.push(d);if(VR.pre.length>4)VR.pre.shift();}};
  src.connect(VR.pr);VR.pr.connect(VR.ac.destination);aiVui();toast(LT('بسمعك... اتكلم','Listening... speak now'));}
 function aiVoiceSR(){if(VOI.on){VOI.on=false;try{VOI.rec&&VOI.rec.abort();}catch(e){}try{speechSynthesis.cancel();}catch(e){}VOI.speaking=false;aiVui();return;}if(!SR){toast(LT('المتصفح ده مش بيدعم الصوت','This browser does not support voice'));return;}VOI.on=true;try{speechSynthesis.getVoices();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}aiListen();}
 const LV={ws:null,on:false,ac:null,pc:null,st:null,pr:null,src:null,nx:0,srcs:[],uT:'',mT:'',ok:false};
