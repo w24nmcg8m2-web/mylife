@@ -551,6 +551,36 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 @media(min-width:1100px){main{max-width:640px}}
 @media(max-width:480px){.chb{max-width:86%}.wr{margin:2px 4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+/* ROYAL LUXURY LAYER 2 */
+.hero,.rhero,.ghero{background:linear-gradient(145deg,#1b1810 0%,#14161b 55%,#0c0d10 100%)!important;border:1px solid rgba(212,175,106,.35)!important;border-radius:20px!important;box-shadow:0 10px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(241,217,160,.18);position:relative;overflow:hidden}
+.hero::after,.rhero::after,.ghero::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(241,217,160,.10),transparent);transform:skewX(-18deg);animation:lxsh 7s ease-in-out infinite;pointer-events:none}
+@keyframes lxsh{0%,60%{left:-60%}100%{left:130%}}
+.greet{letter-spacing:.3px;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.card,.gcard,.stat{background:linear-gradient(160deg,#1a1d25,#13151a)!important;border:1px solid rgba(212,175,106,.16)!important;border-radius:16px!important;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover,.gcard:hover,.stat:hover{border-color:rgba(212,175,106,.45)!important;box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 0 1px rgba(212,175,106,.12)}
+.stat b,.stat .tx,.total{background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.srow{border-bottom:1px solid rgba(212,175,106,.10)!important;transition:background .2s,padding .2s}
+.srow:hover{background:rgba(212,175,106,.05)}
+.acc{border:1px solid rgba(212,175,106,.2)!important;border-radius:14px!important;background:linear-gradient(160deg,#181b22,#12141a)!important}
+.fld,input,select,textarea{border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.fld:focus,input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(212,175,106,.18)!important;outline:none}
+.chip,.tag,.gtag{border:1px solid rgba(212,175,106,.3)!important;background:rgba(212,175,106,.08)!important;color:var(--gold2)!important;border-radius:999px!important}
+.badge{background:linear-gradient(135deg,var(--gold2),var(--gold))!important;color:#1a1408!important;font-weight:700;box-shadow:0 0 10px rgba(212,175,106,.5)}
+.gtabs,.seg{background:rgba(255,255,255,.03)!important;border:1px solid rgba(212,175,106,.18)!important;border-radius:14px!important;padding:3px}
+.ring{filter:drop-shadow(0 0 8px rgba(212,175,106,.35))}
+.streakb{border:1px solid rgba(212,175,106,.4)!important;background:linear-gradient(135deg,rgba(212,175,106,.15),rgba(212,175,106,.03))!important;border-radius:14px!important}
+.xov,.xx{backdrop-filter:blur(10px) saturate(1.2)}
+.xc,.xk,.xt{border-radius:18px!important;border:1px solid rgba(212,175,106,.3)!important;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.danger{border-color:rgba(220,80,80,.5)!important}
+.empty,.wempty,.wnone{color:var(--mut);letter-spacing:.3px}
+.empty::before{content:"\2726";display:block;font-size:26px;color:var(--gold);opacity:.6;margin-bottom:6px}
+.sub,.muted{color:#9a9ea8}
+h1,h2,h3{letter-spacing:.3px}
+.cinh,.cinm,.cinp,.cina{font-family:inherit}
+@media(max-width:700px){.hero,.rhero,.ghero{border-radius:16px!important}.card,.gcard{border-radius:14px!important}}
+@media(min-width:701px) and (max-width:1100px){.grid3{grid-template-columns:repeat(2,1fr)!important}}
+@media(prefers-reduced-motion:reduce){.hero::after,.rhero::after,.ghero::after{animation:none}}
+
 </style><script>(function(){try{if(sessionStorage.getItem('lxs'))return;sessionStorage.setItem('lxs','1');var d=document.createElement('div');d.id='lxs';d.innerHTML='<img src="ankh-512.png" alt=""><b>MY LIFE</b><span>YOUR WORLD. YOUR CONNECTION. YOUR LIFE.</span><i></i>';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(d);setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove();},800);},1500);});}catch(e){}})();</script>
 </head>
 <body class="locked"><main>
