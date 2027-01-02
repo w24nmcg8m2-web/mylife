@@ -748,6 +748,35 @@ form>button:hover{filter:none;opacity:.92}form>button:active,button.p:active{tra
 #prof .avb,#prof .pav{border:1px solid rgba(200,178,126,.4)}
 #prof .card{background:transparent!important}
 .toast,#toast{background:rgba(29,29,33,.92)!important;border:1px solid var(--line)!important;border-radius:14px!important;backdrop-filter:blur(16px)}
+/* ===== ATELIER v2 : stage 6 (gate, splash) ===== */
+#gate{background:var(--bg)!important}
+#gate::before,#gate::after{display:none!important}
+#gate .gbox::before{background:radial-gradient(circle,rgba(200,178,126,.07),transparent 62%)!important;animation:none!important}
+#gate .gcard{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 4px!important}
+.gbox .glogo{height:84px!important;filter:none!important;animation:none!important;opacity:.95}
+.gbox h1.gbrand{font-family:var(--fd)!important;font-weight:300!important;letter-spacing:.02em;color:var(--tx)!important;background:none!important;-webkit-text-fill-color:initial!important;font-size:40px}
+#glogin .gwel b{font:300 28px/1.3 var(--fd)!important;color:var(--tx)!important;text-shadow:none!important}
+#glogin .gwel,#glogin .gwel span{color:var(--mut)}
+#gate input{background:var(--bg2);border:1px solid var(--line);border-radius:14px;height:50px}
+#gate button{font-family:var(--ff);border-radius:999px;transition:transform .2s var(--ease),border-color .2s var(--ease)}
+#gate button:active{transform:scale(.98)}
+#glogin .gsoc button,#gate .gsoc button{background:transparent!important;border:1px solid var(--line)!important;color:var(--tx)!important;height:50px;box-shadow:none!important}
+#gate .gsoc button:hover{border-color:rgba(200,178,126,.5)!important}
+#glogin .gor{color:var(--mut);letter-spacing:.14em;font-size:11px}
+#gate .gtabs{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:0}
+#gate .gtabs button{border-radius:0;background:transparent!important;color:var(--mut)!important;border-bottom:1.5px solid transparent}
+#gate .gtabs button.on{color:var(--gold)!important;border-bottom-color:var(--gold)}
+#lxs{background:var(--bg)!important}
+#lxs *{font-family:var(--fd)}
+#gate .ghero{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;padding:0 0 8px!important}
+#gate .gtag{background:transparent!important;border:0!important;color:var(--mut)!important;letter-spacing:.3em;font-size:10px!important;padding:6px 0!important}
+#gpe,#gpp{background:var(--bg2)!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:none!important}
+#gpe:focus-within,#gpp:focus-within{border-color:rgba(200,178,126,.55)!important}
+#gpe svg,#gpp svg{color:var(--mut)!important;fill:var(--mut)!important}
+#gate input{border:0!important;background:transparent!important}
+#gate a,#gate .gl,#glogin label,#glogin .gfp{color:var(--mut)!important}
+#gate button.p,#gate #gin,#gate form>button,#glogin>button:not(.gb){background:var(--tx)!important;color:#0a0a0b!important;box-shadow:none!important;border:0!important}
+#gate .gor::before,#gate .gor::after{background:var(--line)!important}
 </style><script>(function(){try{if(sessionStorage.getItem('lxs'))return;sessionStorage.setItem('lxs','1');var d=document.createElement('div');d.id='lxs';d.innerHTML='<img src="ankh-512.png" alt=""><b>MY LIFE</b><span>YOUR WORLD. YOUR CONNECTION. YOUR LIFE.</span><i></i>';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(d);setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove();},800);},1500);});}catch(e){}})();</script>
 </head>
 <body class="locked"><main>
