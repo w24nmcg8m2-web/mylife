@@ -777,6 +777,28 @@ form>button:hover{filter:none;opacity:.92}form>button:active,button.p:active{tra
 #gate a,#gate .gl,#glogin label,#glogin .gfp{color:var(--mut)!important}
 #gate button.p,#gate #gin,#gate form>button,#glogin>button:not(.gb){background:var(--tx)!important;color:#0a0a0b!important;box-shadow:none!important;border:0!important}
 #gate .gor::before,#gate .gor::after{background:var(--line)!important}
+/* ===== ATELIER v2 : batch 1 (platinum, a11y, states) ===== */
+:root{--plat:#cfd2d6;--plat2:#8e9198}
+:focus{outline:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+.wr:focus-visible,.hab:focus-visible{outline-offset:-2px}
+button,.wr,.wib,.tabs button{-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled),.wr:active{opacity:.85}
+.wsr input::placeholder,.wr .wp,.wr .wt{color:var(--plat2)}
+.wr .wt span{color:var(--plat2)}
+.wchd .wi span:not(.on){color:var(--plat2)}
+.sk{position:relative;overflow:hidden;background:var(--s3);border-radius:10px;min-height:12px}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(243,240,234,.06),transparent);transform:translateX(-100%);animation:sk 1.4s var(--ease) infinite}
+@keyframes sk{to{transform:translateX(100%)}}
+.skr{display:flex;align-items:center;gap:12px;padding:12px 8px;border-bottom:1px solid var(--line)}
+.skr .sk:first-child{width:48px;height:48px;border-radius:50%;flex:none}.skr div{flex:1;display:grid;gap:8px}.skr div .sk:first-child{width:45%;height:13px;border-radius:7px}.skr div .sk:last-child{width:75%;height:11px;border-radius:6px}
+#netbar{position:fixed;z-index:100000;top:0;inset-inline:0;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top));text-align:center;font-size:12.5px;letter-spacing:.02em;background:rgba(29,29,33,.94);color:var(--tx);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);transform:translateY(-110%);transition:transform .3s var(--ease)}
+#netbar.on{transform:none}#netbar.ok{color:var(--pos)}
+.wnone,.empty{padding:40px 20px;line-height:1.7}
+.wnone::before{content:"";display:block;width:28px;height:1px;background:var(--gold);opacity:.6;margin:0 auto 14px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:759px){.wib{width:44px;height:44px}.tabs button{min-height:44px}}
+#call .cb button:focus-visible{outline-color:var(--plat)}
 </style><script>(function(){try{if(sessionStorage.getItem('lxs'))return;sessionStorage.setItem('lxs','1');var d=document.createElement('div');d.id='lxs';d.innerHTML='<img src="ankh-512.png" alt=""><b>MY LIFE</b><span>YOUR WORLD. YOUR CONNECTION. YOUR LIFE.</span><i></i>';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(d);setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove();},800);},1500);});}catch(e){}})();</script>
 </head>
 <body class="locked"><main>
@@ -1738,4 +1760,21 @@ bindTabs();
 await requireAuth();await load();await bkLoad();await syLoad();await bkAuto(false);try{await aki.storage.local.set('state2',S);}catch(e){}applyLang();renderDay();renderMoney();renderGym();renderRep();renderIv();renderSet();renderChat();renderAv();$('#avb').onclick=openProf;trAll();
 setInterval(()=>{if(document.visibilityState==='visible')authRecheck();},60000);syncNow(false);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow(false);});setInterval(()=>{if(document.visibilityState==='visible'&&!(RT.ws&&RT.ws.readyState===1))syncNow(false);},5000);setInterval(()=>{if(document.visibilityState==='visible')syncNow(false);},30000);window.addEventListener('online',()=>syncNow(false));
 try{aki.ready&&aki.ready();}catch(e){}
-</script><script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,rl=0;navigator.serviceWorker.register("sw.js").then(function(r){var up=function(){try{r.update();}catch(e){}};setInterval(up,5000);document.addEventListener("visibilitychange",function(){if(!document.hidden)up();});}).catch(function(){});navigator.serviceWorker.addEventListener("controllerchange",function(){if(!hadC){hadC=true;return;}if(rl)return;rl=1;var go=function(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&!document.hidden){setTimeout(go,5000);return;}location.reload();};go();});}</script></body></html>
+</script><script>if("serviceWorker" in navigator){var hadC=!!navigator.serviceWorker.controller,rl=0;navigator.serviceWorker.register("sw.js").then(function(r){var up=function(){try{r.update();}catch(e){}};setInterval(up,5000);document.addEventListener("visibilitychange",function(){if(!document.hidden)up();});}).catch(function(){});navigator.serviceWorker.addEventListener("controllerchange",function(){if(!hadC){hadC=true;return;}if(rl)return;rl=1;var go=function(){var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&!document.hidden){setTimeout(go,5000);return;}location.reload();};go();});}</script><script>(function(){try{
+var L=function(a,e){return document.documentElement.lang==='en'?e:a};
+var nb=document.createElement('div');nb.id='netbar';nb.setAttribute('role','status');nb.setAttribute('aria-live','polite');document.body.appendChild(nb);
+var t;function net(){clearTimeout(t);if(navigator.onLine){if(nb.classList.contains('on')){nb.textContent=L('رجع الاتصال','Back online');nb.className='on ok';t=setTimeout(function(){nb.className=''},2200)}}else{nb.textContent=L('مفيش اتصال، هنحاول نتصل تاني تلقائياً','Offline, reconnecting automatically');nb.className='on'}}
+addEventListener('online',net);addEventListener('offline',net);if(!navigator.onLine)net();
+var names={'.wib':null};
+function fix(r){r=r||document;
+r.querySelectorAll('button:not([aria-label])').forEach(function(b){if(b.textContent.trim())return;var t=b.title||b.getAttribute('data-tip');if(t)b.setAttribute('aria-label',t)});
+r.querySelectorAll('.wr:not([role]),.hab:not([role=button])[data-k]').forEach(function(e){e.setAttribute('role','button');e.tabIndex=0});
+r.querySelectorAll('.tabs').forEach(function(e){e.setAttribute('role','tablist')});
+r.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('role','tab');b.setAttribute('aria-selected',b.classList.contains('on')?'true':'false')});
+r.querySelectorAll('.chm').forEach(function(e){e.setAttribute('role','log');e.setAttribute('aria-live','polite')});
+r.querySelectorAll('#call:not([role])').forEach(function(e){e.setAttribute('role','dialog');e.setAttribute('aria-modal','true')});
+r.querySelectorAll('input:not([aria-label])').forEach(function(i){if(i.placeholder)i.setAttribute('aria-label',i.placeholder)})}
+var q=0;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=0;fix()},250)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});fix();
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.wr[role=button],.hab[role=button]')&&!e.target.matches('input,textarea')){e.preventDefault();e.target.click()}});
+}catch(e){}})()</script>
+</body></html>
