@@ -1,4 +1,4 @@
-const C="mylife-v219",F=["./","./index.html","./manifest.webmanifest","./ankh-192.png","./ankh-512.png"];
+const C="mylife-v220",F=["./","./index.html","./manifest.webmanifest","./ankh-192.png","./ankh-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=="mylife-prefs").map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==self.location.origin)return;const pu=new URL(e.request.url).pathname;if(/\/vid\/.*\.mp4$/.test(pu))return;if(/\/vid\/.*\.jpg$/.test(pu)){e.respondWith(caches.match(e.request).then(m=>m||fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r;})));return;}e.respondWith(fetch(e.request,{cache:"no-cache"}).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r;}).catch(()=>caches.match(e.request).then(m=>m||caches.match("./index.html"))));});
