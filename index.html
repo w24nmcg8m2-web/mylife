@@ -805,6 +805,9 @@ button:active:not(:disabled),.wr:active{opacity:.85}
 #call .cb button.grn{width:72px;height:72px}
 #call .cb button.red,#call .cb button.grn{transition:transform .2s var(--ease)}
 #call .cb button.grn:hover{transform:scale(1.05)}
+/* call log */
+.cll .cld{display:flex;align-items:center;gap:6px;color:var(--plat2)}.cll .cld svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.cll.bad .wp,.cll.bad .cld svg{color:var(--neg);stroke:var(--neg)}
 </style><script>(function(){try{if(sessionStorage.getItem('lxs'))return;sessionStorage.setItem('lxs','1');var d=document.createElement('div');d.id='lxs';d.innerHTML='<img src="ankh-512.png" alt=""><b>MY LIFE</b><span>YOUR WORLD. YOUR CONNECTION. YOUR LIFE.</span><i></i>';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(d);setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove();},800);},1500);});}catch(e){}})();</script>
 </head>
 <body class="locked"><main>
@@ -1452,6 +1455,13 @@ function chBar(){const unread=k=>CH.last[k]&&CH.last[k]>(CH.seen[k]||0)&&!(CH.op
   if(document.getElementById('cga')){document.getElementById('cga').onclick=()=>gcStart(CH.cur,false);document.getElementById('cgv').onclick=()=>gcStart(CH.cur,true);}if(CH.cur&&!isG(CH.cur)){document.getElementById('cva').onclick=()=>cStart(false);document.getElementById('cvv').onclick=()=>cStart(true);}}
  {const cm=document.querySelector('.wcomp');if(cm){const g2=isG(CH.cur)?gOf(CH.cur):null;const ro=g2&&(g2.kind==='channel'||g2.post_admin)&&g2.my_role==='member';cm.style.display=ro?'none':'';let nb=document.getElementById('chro');if(ro&&!nb){nb=document.createElement('div');nb.id='chro';nb.className='chro';nb.textContent=LT('المشرفين بس يقدروا يكتبوا هنا','Only admins can post here');cm.parentNode.insertBefore(nb,cm);}if(!ro&&nb)nb.remove();}}
  const l=document.getElementById('chl');if(!l)return;
+ if(CH.flt==='calls'){if(!CH.cl||Date.now()-(CH.clT||0)>15000){CH.clT=Date.now();sbRpc('chat_calls').then(r=>{CH.cl=r||[];CH.lh=null;chBar();}).catch(()=>{if(!CH.cl){CH.cl=[];CH.lh=null;chBar();}});}
+  const cq=(CH.q||'').trim().toLowerCase();const cl=(CH.cl||[]).filter(c=>!cq||chName(c.p_thread).toLowerCase().includes(cq));
+  const ch=!CH.cl?'<div class="skr"><div class="sk"></div><div><div class="sk"></div><div class="sk"></div></div></div>'.repeat(4):cl.length?cl.map(c=>{const m=CALL_RE.exec(c.p_body)||[];const out=c.p_sender===CH.me,bad=m[2]==='miss'||m[2]==='rej';const nm=chName(c.p_thread);
+   return `<div class="wr cll${bad?' bad':''}" data-k="${esc(c.p_thread)}">${chAv(nm,44,{email:c.p_thread})}<div class="wm"><div class="wn">${esc(nm)}</div><div class="wp cld">${m[1]==='v'?wsv('vd'):wsv('ph')}<span>${out?LT('صادرة','Outgoing'):LT('واردة','Incoming')} · ${esc(callTxt(c.p_body))}</span></div></div><div class="wt"><span>${chShort(c.p_at)}</span></div></div>`;}).join(''):`<div class="wnone">${LT('مفيش مكالمات لسه. أول مكالمة هتظهر هنا.','No calls yet. Your first call will show up here.')}</div>`;
+  if(CH.lh!==ch||!l.firstChild){CH.lh=ch;l.innerHTML=ch;}
+  l.querySelectorAll('.wr').forEach(x=>{x.onclick=()=>chOpen(x.dataset.k);});
+  document.querySelectorAll('#chf button').forEach(x=>x.classList.toggle('on',x.dataset.f==='calls'));chInfo();return;}
  let rows=[{k:'',name:LT('الكل','Everyone'),group:true}].concat((CH.groups||[]).map(g=>({k:'g:'+g.id,name:g.name,group:true,gk:g.kind}))).concat(CH.people.filter(p=>p.email!==CH.me).map(p=>({k:p.email,name:chName(p.email)})));
  rows.forEach(r=>{r.pv=(CH.pv||{})[r.k];r.id=r.pv?Number(r.pv.p_id):0;r.un=!!unread(r.k||'_all');r.on=r.k&&isOn(r.k);r.pin=chIsPin(r.k);r.arc=chIsArc(r.k);});
  const q=(CH.q||'').trim().toLowerCase();if(q)rows=rows.filter(r=>r.name.toLowerCase().includes(q));
