@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/><title>My Life</title><meta name="theme-color" content="#0c0d10"/><link rel="manifest" href="manifest.webmanifest?v=108"/><link rel="icon" type="image/png" href="ankh-192.png?v=108"/><link rel="apple-touch-icon" href="apple-touch-icon.png?v=108"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><style>:root{--bg:#0c0d10;--bg2:#14161b;--card:#171a21;--line:#262a33;--gold:#d4af6a;--gold2:#f1d9a0;--tx:#ece8de;--mut:#8b8f99;--pos:#6fcf97;--neg:#e07a7a}
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/><title>My Life</title><meta name="theme-color" content="#0a0a0b"/><link rel="manifest" href="manifest.webmanifest?v=108"/><link rel="icon" type="image/png" href="ankh-192.png?v=108"/><link rel="apple-touch-icon" href="apple-touch-icon.png?v=108"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet"/><style>:root{--bg:#0c0d10;--bg2:#14161b;--card:#171a21;--line:#262a33;--gold:#d4af6a;--gold2:#f1d9a0;--tx:#ece8de;--mut:#8b8f99;--pos:#6fcf97;--neg:#e07a7a}
 *{box-sizing:border-box}
 body{font-family:"Segoe UI",system-ui,sans-serif;margin:0;color:var(--tx);background:radial-gradient(1200px 500px at 50% -150px,#2a2315 0,transparent 70%),var(--bg);min-height:100vh}
 main{position:relative;max-width:560px;margin:0 auto;padding:28px 18px 60px}
@@ -610,6 +610,42 @@ h1,h2,h3{letter-spacing:.3px}
 @media(min-width:701px) and (max-width:1100px){.grid3{grid-template-columns:repeat(2,1fr)!important}}
 @media(prefers-reduced-motion:reduce){.hero::after,.rhero::after,.ghero::after{animation:none}}
 
+/* ===== ATELIER v2 : stage 1-2 (tokens, type, surfaces, nav, chat) ===== */
+:root{--bg:#0a0a0b;--obs:#0a0a0b;--bg2:#101012;--card:#101012;--s3:#1d1d21;--line:rgba(243,240,234,.08);--gold:#c8b27e;--gold2:#c8b27e;--gold3:#c8b27e;--tx:#f3f0ea;--mut:#a7a49d;--pos:#6fbf8b;--neg:#d9675e;--ease:cubic-bezier(.2,.8,.2,1);--glow:none;--sheen:#c8b27e;--ff:"IBM Plex Sans Arabic","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;--fd:"Fraunces","IBM Plex Sans Arabic",Georgia,serif}
+html body{font-family:var(--ff);background:var(--bg);color:var(--tx);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1{font-family:var(--fd);font-weight:300;font-size:30px;letter-spacing:-.2px;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--tx)}
+h3{font-family:var(--ff);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+h3::after{background:var(--line)}
+.sub{color:var(--mut)}
+.card,.hab{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:14px 2px;margin-bottom:0}
+.card.rhero,.card.gcard,.card.goal{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
+.hab:hover{border-color:var(--line);background:rgba(243,240,234,.025)}
+input,select,textarea{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+input:focus,select:focus,textarea:focus{border-color:rgba(200,178,126,.6);box-shadow:0 0 0 3px rgba(200,178,126,.1)}
+::placeholder{color:#63615c}
+form>button,button.p{background:var(--tx);color:#0a0a0b;border-radius:999px;font-weight:600;padding:11px 22px;box-shadow:none;transition:transform .2s var(--ease),opacity .2s}
+form>button:hover{filter:none;opacity:.92}form>button:active,button.p:active{transform:scale(.97)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--tx);border-radius:999px;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.ghost:hover{border-color:rgba(200,178,126,.45);background:rgba(200,178,126,.05)}
+.chk{border-color:rgba(243,240,234,.28)}.chk:checked{background:var(--gold);border-color:var(--gold)}.chk:checked::after{color:#0a0a0b}
+.bar{background:rgba(243,240,234,.08);height:4px}.bar i{background:var(--gold)}.bar i.over{background:var(--neg)}
+.chip{border-radius:999px;border:1px solid var(--line);background:transparent}
+/* navigation: glass bar, line icons, gold only on the active one */
+.tabs{background:rgba(16,16,18,.72);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.55);border-radius:22px}
+.tabs button{background:transparent;color:var(--mut);font-weight:500;letter-spacing:.01em;position:relative;transition:color .2s var(--ease)}
+.tabs button svg{stroke-width:1.5;transition:transform .25s var(--ease)}
+.tabs button:hover{color:var(--tx)}
+.tabs button.on{background:transparent;color:var(--gold);box-shadow:none}
+.tabs button.on svg{filter:none;transform:translateY(-1px)}
+.tabs button.on::after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+/* chat */
+.chm{background:transparent;border:0;border-radius:0}
+.chb{background:var(--s3);border:0;border-radius:18px 18px 18px 6px;box-shadow:none;padding:9px 14px;line-height:1.5}
+.chb.me{background:rgba(200,178,126,.13);color:var(--tx);border:1px solid rgba(200,178,126,.26);border-radius:18px 18px 6px 18px}
+.rpq{border-inline-start:2px solid var(--gold)}
+/* motion */
+@media(prefers-reduced-motion:no-preference){main>section:not([hidden]){animation:v2in .28s var(--ease)}}
+@keyframes v2in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style><script>(function(){try{if(sessionStorage.getItem('lxs'))return;sessionStorage.setItem('lxs','1');var d=document.createElement('div');d.id='lxs';d.innerHTML='<img src="ankh-512.png" alt=""><b>MY LIFE</b><span>YOUR WORLD. YOUR CONNECTION. YOUR LIFE.</span><i></i>';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(d);setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove();},800);},1500);});}catch(e){}})();</script>
 </head>
 <body class="locked"><main>
